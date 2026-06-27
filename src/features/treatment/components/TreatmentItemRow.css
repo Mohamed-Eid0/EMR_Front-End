@@ -1,0 +1,128 @@
+.tr-row {
+  display: flex;
+  align-items: stretch;
+  gap: var(--space-3);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: var(--space-3);
+  transition: var(--transition);
+}
+.tr-row:hover {
+  border-color: var(--brand-300);
+  box-shadow: var(--shadow-xs);
+}
+
+.tr-row-handle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  padding-block-start: 0.25rem;
+}
+
+.tr-row-num {
+  width: 24px;
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-full);
+  background: var(--brand-100);
+  color: var(--brand-800);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-bold);
+  font-variant-numeric: tabular-nums;
+}
+
+.tr-row-handle-arrows {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.tr-row-handle-arrows button {
+  width: 20px;
+  height: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-tertiary);
+  border-radius: var(--radius-xs);
+}
+.tr-row-handle-arrows button:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.tr-row-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.tr-row-name-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.tr-row-name {
+  flex: 1;
+  font-weight: var(--fw-semibold);
+  font-size: var(--fs-md);
+  background: var(--bg-primary);
+}
+.tr-row-name:focus {
+  background: var(--bg-primary);
+}
+
+.tr-row-remove {
+  width: 32px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-md);
+  color: var(--text-tertiary);
+  flex-shrink: 0;
+}
+.tr-row-remove:hover {
+  background: var(--danger-tint);
+  color: var(--danger);
+}
+
+.tr-row-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+}
+@media (max-width: 640px) {
+  .tr-row-grid { grid-template-columns: 1fr; }
+}
+
+.tr-field, .tr-row-instructions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin: 0;
+}
+
+.tr-field > span,
+.tr-row-instructions > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.6875rem;
+  font-weight: var(--fw-medium);
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.tr-field input,
+.tr-row-instructions input {
+  font-size: var(--fs-sm);
+  padding-block: 0.4375rem;
+}

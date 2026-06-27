@@ -1,0 +1,55 @@
+/* Page-level helpers used inside AppLayout > .page-content. */
+
+.page-header { margin-block-end: 1.5rem; }
+.page-title {
+  font-size: 1.75rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-block-end: 0.5rem;
+}
+.page-subtitle {
+  font-size: 1rem;
+  color: var(--text-secondary);
+}
+
+.grid { display: grid; gap: 1.5rem; }
+.grid-2 { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+.grid-3 { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  margin-block-end: 2rem;
+}
+.stat-card {
+  background: var(--bg-primary);
+  padding: 1.5rem;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  border-inline-start: 4px solid var(--primary);
+}
+.stat-label {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  margin-block-end: 0.5rem;
+}
+.stat-value {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.empty-state {
+  text-align: center;
+  padding-block: 3rem;
+  padding-inline: 1rem;
+  color: var(--text-tertiary);
+}
+.empty-state-icon { font-size: 4rem; margin-block-end: 1rem; opacity: 0.5; }
+.empty-state-text {
+  font-size: 1.125rem;
+  margin-block-end: 0.5rem;
+  color: var(--text-secondary);
+}
+.empty-state-subtext { font-size: 0.9375rem; }

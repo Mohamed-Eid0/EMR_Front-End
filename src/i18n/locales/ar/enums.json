@@ -1,0 +1,54 @@
+{
+  "role": {
+    "admin": "مسؤول",
+    "doctor": "طبيب",
+    "receptionist": "موظف استقبال",
+    "assistant": "مساعد",
+    "data_entry": "إدخال بيانات"
+  },
+  "gender": {
+    "male": "ذكر",
+    "female": "أنثى"
+  },
+  "patient_type": {
+    "new": "جديد",
+    "old": "قديم"
+  },
+  "referral_source": {
+    "facebook": "فيسبوك",
+    "friend": "صديق",
+    "another_doctor": "طبيب آخر",
+    "other": "آخر"
+  },
+  "reservation_type": {
+    "new_case": "حالة جديدة",
+    "follow_up": "متابعة"
+  },
+  "reservation_status": {
+    "pending": "قيد الانتظار",
+    "confirmed": "مؤكد",
+    "cancelled": "ملغي",
+    "no_show": "لم يحضر"
+  },
+  "appointment_status": {
+    "scheduled": "محجوز",
+    "in_progress": "قيد المعالجة",
+    "completed": "مكتمل",
+    "cancelled": "ملغي"
+  },
+  "appointment_type": {
+    "new_case": "حالة جديدة",
+    "follow_up": "متابعة",
+    "walk_in": "زيارة فورية"
+  },
+  "phone_label": {
+    "mobile": "جوال",
+    "home": "منزل",
+    "relative": "قريب",
+    "work": "عمل"
+  },
+  "follow_up_status": {
+    "open": "مفتوحة",
+    "completed": "مكتملة"
+  }
+}

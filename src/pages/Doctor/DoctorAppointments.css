@@ -1,0 +1,134 @@
+.doctor-appointments {
+    padding: 2rem;
+    max-width: 1600px;
+    margin: 0 auto;
+}
+
+.appointments-count {
+    font-size: 1rem;
+    color: #64748b;
+    font-weight: 500;
+    margin-bottom: 1.5rem;
+    padding: 1rem;
+    background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+    border-radius: 8px;
+    border-left: 4px solid #667eea;
+}
+
+.appointments-count strong {
+    color: #667eea;
+    font-size: 1.2rem;
+}
+
+.data-table {
+    overflow-x: auto;
+}
+
+.data-table table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 1000px;
+}
+
+.data-table thead {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+.data-table th {
+    padding: 1rem;
+    text-align: left;
+    font-weight: 600;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+}
+
+.data-table tbody tr {
+    border-bottom: 1px solid #e2e8f0;
+    transition: background-color 0.2s ease;
+}
+
+.data-table tbody tr:hover {
+    background-color: #f8fafc;
+}
+
+.data-table tbody tr.completed-row {
+    background-color: #f0fdf4;
+    opacity: 0.7;
+}
+
+.data-table tbody tr.completed-row:hover {
+    background-color: #dcfce7;
+}
+
+.data-table td {
+    padding: 1rem;
+    font-size: 0.9rem;
+    color: #334155;
+}
+
+.patient-name {
+    font-weight: 400;
+    color: #1e2839;
+}
+
+.completion-checkbox {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+    accent-color: #10b981;
+}
+
+.completed-text {
+    text-decoration: line-through;
+    color: #94a3b8 !important;
+}
+
+.payment-badge {
+    display: inline-block;
+    padding: 0.375rem 0.75rem;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.payment-badge.paid {
+    background: #d1fae5;
+    color: #065f46;
+}
+
+.payment-badge.unpaid {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 4rem 2rem;
+}
+
+.empty-state-icon {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    opacity: 0.5;
+}
+
+.empty-state-text {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #334155;
+    margin-bottom: 0.5rem;
+}
+
+.empty-state-subtext {
+    font-size: 0.95rem;
+    color: #64748b;
+}
+
+@media (max-width: 768px) {
+    .doctor-appointments {
+        padding: 1rem;
+    }
+}

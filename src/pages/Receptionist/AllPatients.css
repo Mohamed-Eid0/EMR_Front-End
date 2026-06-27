@@ -1,0 +1,109 @@
+/* AllPatients.css */
+.all-patients {
+    padding: 2rem;
+}
+
+/* ... existing styles ... */
+
+.search-section {
+    margin-bottom: 2rem;
+}
+
+.search-results-count {
+    margin-top: 1rem;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+/* Table Container with Scrolling */
+.data-table {
+    overflow-x: auto;
+    overflow-y: auto;
+    max-height: 600px;
+    position: relative;
+}
+
+.data-table table {
+    width: 100%;
+    min-width: 800px;
+    /* Ensures horizontal scroll on smaller screens */
+}
+
+/* Make table header sticky */
+.data-table thead {
+    position: sticky;
+    top: 0;
+    background-color: white;
+    z-index: 10;
+}
+
+/* Action Dropdown Styles */
+.action-menu-container {
+    position: relative;
+    display: inline-block;
+}
+
+.action-menu-trigger {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    padding: 0 0.5rem;
+    color: var(--text-secondary);
+    border-radius: 4px;
+}
+
+.action-menu-trigger:hover {
+    background-color: var(--background-color);
+    color: var(--primary-color);
+}
+
+.action-dropdown {
+    position: absolute;
+    right: 0;
+    background: white;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+    min-width: 160px;
+    overflow: hidden;
+}
+
+/* Default: dropdown appears below */
+.action-dropdown {
+    top: 100%;
+    bottom: auto;
+}
+
+/* When dropdown should appear above (added via JS class) */
+.action-dropdown.dropdown-above {
+    top: auto;
+    bottom: 100%;
+}
+
+.action-dropdown button {
+    display: block;
+    width: 100%;
+    padding: 0.75rem 1rem;
+    text-align: left;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--text-color);
+    font-size: 0.9rem;
+    transition: background-color 0.2s;
+}
+
+.action-dropdown button:hover {
+    background-color: var(--background-color);
+    color: var(--primary-color);
+}
+
+.clickable-row {
+    transition: background-color 0.2s;
+}
+
+.clickable-row:hover {
+    background-color: var(--background-light);
+}

@@ -1,0 +1,21 @@
+.lang-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4375rem;
+  padding-block: 0.4375rem;
+  padding-inline: 0.75rem;
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  background: var(--bg-primary);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  transition: border-color var(--dur-fast) var(--ease-out),
+              background var(--dur-fast) var(--ease-out);
+}
+.lang-switcher:hover {
+  background: var(--bg-tertiary);
+  border-color: var(--border-dark);
+  color: var(--text-primary);
+}
+.lang-switcher .icon { color: var(--text-muted); }

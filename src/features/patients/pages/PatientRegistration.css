@@ -1,0 +1,21 @@
+.patient-registration-page { display: flex; flex-direction: column; gap: 1.25rem; }
+.patient-branch-warning {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--warning-tint);
+  color: var(--warning-fg);
+  border: 1px solid rgba(245, 158, 11, 0.25);
+  padding: 0.625rem 0.875rem;
+  border-radius: var(--radius-md);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+}
+.patient-branch-hint {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+}

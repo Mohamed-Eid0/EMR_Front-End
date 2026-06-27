@@ -1,0 +1,33 @@
+.appointment-list-page { display: flex; flex-direction: column; }
+.appt-cell-date {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  color: var(--text-secondary);
+}
+
+.appt-mode-toggle {
+  display: inline-flex;
+  padding: 0.25rem;
+  background: var(--bg-tertiary);
+  border-radius: var(--radius-md);
+  gap: 0.25rem;
+}
+.appt-mode-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding-block: 0.4375rem;
+  padding-inline: 0.75rem;
+  background: transparent;
+  color: var(--text-muted);
+  border-radius: var(--radius-sm);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+}
+.appt-mode-btn:hover { color: var(--text-primary); }
+.appt-mode-btn.active {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-xs);
+}

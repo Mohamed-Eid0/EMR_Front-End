@@ -1,0 +1,11 @@
+{
+  "title": "Dashboard",
+  "total_patients": "Total patients",
+  "today_appointments": "Today's appointments",
+  "tomorrow_appointments": "Tomorrow's appointments",
+  "old_patients": "Old patients",
+  "new_patients": "New patients",
+  "quick_actions": "Quick actions",
+  "management_subtitle": "Catalogs, settings, users",
+  "old_threshold_footnote": "A patient counts as \"old\" after {{count}} visits — change this from Management → Settings."
+}

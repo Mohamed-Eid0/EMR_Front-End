@@ -1,0 +1,88 @@
+.receptionist-dashboard {
+    max-width: 1200px;
+}
+
+.stat-card-clickable {
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.stat-card-clickable:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(102, 126, 234, 0.25);
+}
+
+.stat-card-clickable .stat-value {
+    transition: all 0.3s ease;
+}
+
+.stat-card-clickable:hover .stat-value {
+    transform: scale(1.1);
+}
+
+.quick-actions {
+    margin-bottom: 2rem;
+}
+
+.action-buttons {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.action-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1.25rem 1.5rem;
+    color: white;
+    background-color: var(--secondary);
+    text-decoration: none;
+    border-radius: var(--radius-lg);
+    transition: var(--transition);
+    box-shadow: var(--shadow-sm);
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.action-btn.secondary-action-btn {
+    background-color: var(--secondary);
+}
+
+.action-btn:hover {
+    transform: translateY(-2px);
+    /* box-shadow: var(--shadow-lg); */
+    background-color: #0369a1;
+    color: white;
+}
+
+.action-btn.secondary-action-btn:hover {
+    background-color: #0369a1;
+    /* Sky 700 to match Sky 600 secondary */
+}
+
+.action-icon {
+    font-size: 1.5rem;
+
+}
+
+.action-label {
+    font-weight: 600;
+    font-size: 1rem;
+}
+
+.link-button {
+    color: var(--primary);
+    font-weight: 500;
+    text-decoration: none;
+    padding: 0.25rem 0.5rem;
+    border-radius: var(--radius-sm);
+    transition: var(--transition);
+}
+
+.link-button:hover {
+    background: rgba(222, 228, 231, 0.1);
+}

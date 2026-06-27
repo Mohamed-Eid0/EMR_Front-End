@@ -1,0 +1,25 @@
+.fw-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.fw-loading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+.fw-loading-hero {
+  height: 180px;
+  border-radius: var(--radius-2xl);
+  background: linear-gradient(90deg, var(--bg-tertiary), var(--bg-hover), var(--bg-tertiary));
+  background-size: 200% 100%;
+  animation: shimmer 1.5s linear infinite;
+}
+.fw-loading-tabs {
+  height: 280px;
+  border-radius: var(--radius-xl);
+  background: linear-gradient(90deg, var(--bg-tertiary), var(--bg-hover), var(--bg-tertiary));
+  background-size: 200% 100%;
+  animation: shimmer 1.5s linear infinite;
+}

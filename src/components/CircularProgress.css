@@ -1,0 +1,94 @@
+.circular-progress-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.circular-progress-svg {
+    transform: rotate(-90deg);
+    filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.1));
+}
+
+.circle-background {
+    fill: none;
+    stroke: #e2e8f0;
+}
+
+.circle-incomplete {
+    fill: none;
+    stroke: #f59e0b;
+    stroke-linecap: round;
+}
+
+.circle-completed {
+    fill: none;
+    stroke: #10b981;
+    stroke-linecap: round;
+}
+
+.circle-text {
+    transform: rotate(90deg);
+    transform-origin: center;
+    fill: #1e293b;
+    font-weight: 600;
+}
+
+.circle-percentage {
+    font-size: 2.5rem;
+    font-weight: 700;
+}
+
+.circle-label {
+    font-size: 0.9rem;
+    fill: #64748b;
+    font-weight: 500;
+}
+
+.progress-legend {
+    display: flex;
+    gap: 2rem;
+    justify-content: center;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.legend-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+}
+
+.legend-dot.completed {
+    background: #10b981;
+}
+
+.legend-dot.incomplete {
+    background: #f59e0b;
+}
+
+.legend-text {
+    font-size: 0.9rem;
+    color: #64748b;
+    font-weight: 500;
+}
+
+@media (max-width: 768px) {
+    .circular-progress-svg {
+        width: 150px;
+        height: 150px;
+    }
+
+    .circle-percentage {
+        font-size: 2rem;
+    }
+
+    .progress-legend {
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+}

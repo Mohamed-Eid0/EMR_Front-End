@@ -1,0 +1,86 @@
+.growth-chart {
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: var(--space-3);
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  transition: var(--transition);
+}
+.growth-chart:hover {
+  border-color: var(--brand-300);
+  box-shadow: var(--shadow-sm);
+}
+
+.growth-chart-head {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-medium);
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.growth-chart-label {
+  color: var(--text-secondary);
+  font-weight: var(--fw-semibold);
+}
+
+.growth-chart-trend {
+  margin-inline-start: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding-block: 0.125rem;
+  padding-inline: 0.4375rem;
+  border-radius: var(--radius-full);
+  font-size: 0.6875rem;
+  font-weight: var(--fw-semibold);
+  text-transform: none;
+  letter-spacing: 0;
+}
+.trend-up { background: var(--success-tint); color: var(--success-fg); }
+.trend-down { background: var(--info-tint); color: var(--info-fg); }
+.trend-flat { background: var(--bg-tertiary); color: var(--text-muted); }
+
+.growth-chart-svg {
+  width: 100%;
+  height: 92px;
+  display: block;
+}
+
+.growth-chart-foot {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  font-size: 0.6875rem;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+.growth-chart-foot-last {
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-bold);
+  color: var(--brand-700);
+}
+.growth-chart-foot-unit {
+  font-size: 0.6875rem;
+  margin-inline-start: 0.25rem;
+  font-weight: var(--fw-regular);
+  color: var(--text-muted);
+}
+
+.growth-chart-empty {
+  min-height: 132px;
+  justify-content: center;
+  align-items: center;
+  background: var(--bg-secondary);
+  border-style: dashed;
+}
+.growth-chart-empty-text {
+  margin: 0;
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+}

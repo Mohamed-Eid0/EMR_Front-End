@@ -1,0 +1,11 @@
+{
+  "title": "لوحة التحكم",
+  "total_patients": "إجمالي المرضى",
+  "today_appointments": "مواعيد اليوم",
+  "tomorrow_appointments": "مواعيد الغد",
+  "old_patients": "المرضى القدامى",
+  "new_patients": "المرضى الجدد",
+  "quick_actions": "إجراءات سريعة",
+  "management_subtitle": "المكتبات والإعدادات والمستخدمون",
+  "old_threshold_footnote": "يُعدّ المريض «قديمًا» بعد {{count}} زيارة — يمكن تغيير ذلك من الإدارة ← الإعدادات."
+}

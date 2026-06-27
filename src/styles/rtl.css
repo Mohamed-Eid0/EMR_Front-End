@@ -1,0 +1,37 @@
+/* RTL safety net.
+   Most layout uses logical properties (margin-inline-start, inset-inline-start, etc.)
+   so this file only handles things logical properties cannot:
+   - flipping directional icons
+   - reversing animation directions
+   - codes/phones forced LTR via <bdi> or .ltr-isolate */
+
+[dir="rtl"] .icon-directional {
+  transform: scaleX(-1);
+}
+
+.ltr-isolate {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.rtl-isolate {
+  direction: rtl;
+  unicode-bidi: isolate;
+}
+
+/* Slide-in direction matches reading direction */
+@keyframes slideInStart {
+  from { transform: translateX(-100%); }
+  to   { transform: translateX(0); }
+}
+@keyframes slideInStartRtl {
+  from { transform: translateX(100%); }
+  to   { transform: translateX(0); }
+}
+
+[dir="ltr"] .slide-in {
+  animation: slideInStart 0.3s ease-out;
+}
+[dir="rtl"] .slide-in {
+  animation: slideInStartRtl 0.3s ease-out;
+}

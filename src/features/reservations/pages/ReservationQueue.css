@@ -1,0 +1,13 @@
+.reservation-queue-page { display: flex; flex-direction: column; }
+.reservation-date {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  color: var(--text-secondary);
+}
+.reservation-row-actions {
+  display: inline-flex;
+  gap: 0.375rem;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}

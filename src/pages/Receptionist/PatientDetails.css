@@ -1,0 +1,215 @@
+.patient-details {
+    padding: 2rem;
+    max-width: 100%;
+    margin: 0 auto;
+}
+
+.page-header {
+    margin-bottom: 2rem;
+}
+
+.page-title {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: #1e293b;
+    margin-bottom: 0.5rem;
+}
+
+.page-subtitle {
+    font-size: 1rem;
+    color: #64748b;
+    margin: 0;
+}
+
+.card {
+    background: white;
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    margin-bottom: 2rem;
+}
+
+.card-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #1e293b;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 2px solid #e2e8f0;
+}
+
+.table-container {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.patient-info-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 1200px;
+    /* Increased to force scroll */
+    table-layout: fixed;
+}
+
+.patient-info-table tbody tr {
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.patient-info-table tbody tr:last-child {
+    border-bottom: none;
+}
+
+.patient-info-table thead {
+    background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+    border-bottom: 2px solid #e2e8f0;
+}
+
+.header-cell {
+    padding: 1rem;
+    font-weight: 600;
+    color: #64748b;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    white-space: normal;
+    /* Allow wrapping */
+    vertical-align: bottom;
+    text-align: left;
+    min-width: 120px;
+}
+
+/* Specific widths for some columns if needed */
+.header-cell:nth-child(4),
+.header-cell:nth-child(5) {
+    min-width: 200px;
+    /* Extra space for occupations */
+}
+
+.value-cell {
+    padding: 1rem;
+    color: #1e293b;
+    font-weight: 500;
+    font-size: 0.95rem;
+    white-space: nowrap;
+}
+
+.custom-stat-value {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #667eea;
+}
+
+.appointment-date {
+    color: #10b981;
+    font-weight: 700;
+}
+
+.no-appointment {
+    color: #94a3b8;
+    font-style: italic;
+}
+
+.visit-history {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.visit-item {
+    padding: 1.25rem;
+    background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+    border-radius: 10px;
+    border-left: 4px solid #667eea;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.visit-item:hover {
+    transform: translateX(4px);
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.15);
+}
+
+.visit-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.75rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.visit-number {
+    font-weight: 700;
+    color: #667eea;
+    font-size: 1rem;
+}
+
+.visit-date {
+    font-weight: 500;
+    color: #64748b;
+    font-size: 0.9rem;
+}
+
+.visit-detail {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+}
+
+.detail-label {
+    font-weight: 500;
+    color: #64748b;
+    flex-shrink: 0;
+}
+
+.detail-value {
+    color: #334155;
+    line-height: 1.5;
+}
+
+@media (max-width: 768px) {
+    .patient-details {
+        padding: 1rem;
+    }
+
+    .table-container {
+        margin: 0 -1.5rem;
+        padding: 0 1.5rem;
+    }
+}
+
+.edit-btn,
+.back-btn {
+    background-color: #3b82f6;
+    color: white;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    font-size: 0.9rem;
+}
+
+.edit-btn:hover,
+.back-btn:hover {
+    background-color: #2563eb;
+}
+
+.edit-btn {
+    float: right;
+    margin-top: -3rem;
+    /* Align with title */
+}
+
+.back-btn {
+    margin-bottom: 1rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background-color: #64748b;
+}
+
+.back-btn:hover {
+    background-color: #475569;
+}

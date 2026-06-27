@@ -1,0 +1,20 @@
+{
+  "required": "This field is required.",
+  "min_length": "Must be at least {{min}} characters.",
+  "max_length": "Must be at most {{max}} characters.",
+  "letters_only": "Letters only — no digits or symbols.",
+  "invalid_phone": "Invalid phone number.",
+  "invalid_email": "Invalid email address.",
+  "passwords_must_match": "Passwords do not match.",
+  "weak_password": "Password is too weak.",
+  "server": {
+    "generic": "Unexpected server error.",
+    "network": "Network error — check your connection.",
+    "unauthorized": "Your session has expired. Please sign in again.",
+    "forbidden": "You don't have permission to perform this action.",
+    "not_found": "Not found.",
+    "validation_error": "Some fields need attention.",
+    "conflict": "This record conflicts with an existing one.",
+    "patient_per_day_conflict": "This patient already has an appointment today."
+  }
+}

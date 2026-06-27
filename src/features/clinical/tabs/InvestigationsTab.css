@@ -1,0 +1,207 @@
+.inv-tab {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+/* Current list of done investigations */
+.inv-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.inv-card {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: var(--space-3) var(--space-4);
+}
+
+.inv-card-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-block-end: var(--space-2);
+}
+
+.inv-card-name {
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  color: var(--text-primary);
+  flex: 1;
+  min-width: 0;
+}
+
+.inv-card-date {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.inv-card-remove {
+  width: 24px;
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-full);
+  color: var(--text-tertiary);
+}
+.inv-card-remove:hover {
+  background: var(--danger-tint);
+  color: var(--danger);
+}
+
+.inv-values {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.inv-value-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding-block: 0.25rem;
+  padding-inline: 0.625rem;
+}
+
+.inv-value-label {
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+/* Catalog picker */
+.inv-picker {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.inv-picker-search {
+  position: relative;
+}
+.inv-picker-icon {
+  position: absolute;
+  inset-inline-start: 0.75rem;
+  inset-block-start: 50%;
+  transform: translateY(-50%);
+  color: var(--text-tertiary);
+}
+.inv-picker-search input {
+  padding-inline-start: 2.25rem;
+}
+.inv-picker-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  max-height: 320px;
+  overflow-y: auto;
+  background: var(--bg-secondary);
+  border-radius: var(--radius-lg);
+  padding: 0.375rem;
+}
+.inv-picker-list button {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  padding-block: 0.5rem;
+  padding-inline: 0.75rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  text-align: start;
+  color: var(--text-primary);
+  font-size: var(--fs-sm);
+  transition: var(--transition);
+}
+.inv-picker-list button:hover {
+  background: var(--brand-50);
+  border-color: var(--brand-300);
+  color: var(--brand-800);
+}
+.inv-picker-list button > span {
+  flex: 1;
+}
+
+/* Dynamic form */
+.inv-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+.inv-form-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding-block: 0.5rem;
+  padding-inline: 0.75rem;
+  background: var(--brand-50);
+  border-radius: var(--radius-md);
+}
+.inv-form-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: var(--fw-semibold);
+  color: var(--brand-800);
+  font-size: var(--fs-sm);
+  flex: 1;
+}
+.inv-form-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: var(--fs-xs);
+  color: var(--brand-700);
+  font-weight: var(--fw-medium);
+}
+.inv-form-back:hover { color: var(--brand-900); }
+
+.inv-form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: var(--space-3);
+}
+
+.inv-form-unit {
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+  font-weight: var(--fw-regular);
+}
+
+.inv-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}
+
+/* History row inline */
+.inv-results {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.inv-result-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+.inv-name {
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  color: var(--text-primary);
+}

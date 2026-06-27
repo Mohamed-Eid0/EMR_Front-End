@@ -1,0 +1,149 @@
+.att-uploader {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.att-drop {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding-block: var(--space-8);
+  padding-inline: var(--space-6);
+  background: var(--bg-secondary);
+  border: 2px dashed var(--border-dark);
+  border-radius: var(--radius-xl);
+  cursor: pointer;
+  transition: background var(--dur-fast) var(--ease-out),
+              border-color var(--dur-fast) var(--ease-out),
+              transform var(--dur-base) var(--ease-out);
+  text-align: center;
+}
+.att-drop:hover,
+.att-drop.is-hover {
+  background: var(--brand-50);
+  border-color: var(--brand-500);
+  transform: scale(1.01);
+}
+
+.att-drop-icon {
+  width: 56px;
+  height: 56px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-primary);
+  border-radius: var(--radius-full);
+  color: var(--brand-600);
+  box-shadow: var(--shadow-xs);
+  margin-block-end: var(--space-2);
+}
+
+.att-drop-title {
+  font-size: var(--fs-md);
+  font-weight: var(--fw-semibold);
+  color: var(--text-primary);
+}
+
+.att-drop-hint {
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+  margin-block-start: 0.25rem;
+}
+
+.att-pending {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  background: var(--bg-primary);
+  border: 1px solid var(--brand-200);
+  border-radius: var(--radius-lg);
+}
+
+.att-pending-icon {
+  width: 40px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--brand-100);
+  color: var(--brand-700);
+  border-radius: var(--radius-md);
+  flex-shrink: 0;
+}
+
+.att-pending-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.att-pending-name {
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.att-pending-size {
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.att-pending-remove {
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-full);
+  color: var(--text-tertiary);
+  flex-shrink: 0;
+}
+.att-pending-remove:hover {
+  background: var(--danger-tint);
+  color: var(--danger);
+}
+
+.att-desc {
+  font-size: var(--fs-sm);
+}
+
+.att-error {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  color: var(--danger);
+  font-size: var(--fs-sm);
+}
+
+.att-upload-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding-block: 0.625rem;
+  padding-inline: var(--space-4);
+  background: linear-gradient(180deg, var(--brand-600), var(--brand-700));
+  color: var(--text-inverse);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-brand);
+  align-self: flex-start;
+}
+.att-upload-btn:hover:not(:disabled) {
+  background: linear-gradient(180deg, var(--brand-700), var(--brand-800));
+}
+
+@keyframes att-spin {
+  to { transform: rotate(360deg); }
+}
+.att-spin {
+  animation: att-spin 800ms linear infinite;
+}

@@ -1,0 +1,18 @@
+{
+  "title": "المواعيد",
+  "today": "مواعيد اليوم",
+  "list_subtitle": "جميع الزيارات المجدولة",
+  "date": "التاريخ",
+  "time": "الوقت",
+  "patient": "المريض",
+  "status": "الحالة",
+  "type": "النوع",
+  "open": "فتح",
+  "open_visit": "فتح الزيارة",
+  "filter_date": "التاريخ",
+  "filter_date_range": "نطاق التاريخ",
+  "filter_status": "الحالة",
+  "filter_type": "النوع",
+  "empty_title": "لا توجد مواعيد",
+  "empty_subtitle": "جرّب توسيع نطاق التاريخ أو اختر يومًا آخر."
+}

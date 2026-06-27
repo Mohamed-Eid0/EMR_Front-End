@@ -1,0 +1,352 @@
+// Comprehensive diagnosis library organized by category
+
+export const diagnosisCategories = [
+    {
+        id: 'amino_acid',
+        name: 'Amino Acid Disorders',
+        diagnoses: [
+            'Phenylketonuria (PKU)',
+            'Maple Syrup Urine Disease (MSUD)',
+            'Homocystinuria',
+            'Tyrosinemia Type 1',
+            'Tyrosinemia Type 2',
+            'Tyrosinemia Type 3',
+            'Alkaptonuria',
+            'Non-ketotic hyperglycinemia',
+            'Hartnup disease',
+        ],
+    },
+    {
+        id: 'organic_acidemias',
+        name: 'Organic Acidemias',
+        diagnoses: [
+            'Methylmalonic acidemia',
+            'Propionic acidemia',
+            'Isovaleric acidemia',
+            'Glutaric acidemia type 1',
+            'Glutaric acidemia type 2',
+            'Multiple carboxylase deficiency',
+        ],
+    },
+    {
+        id: 'urea_cycle',
+        name: 'Urea Cycle Disorders',
+        diagnoses: [
+            'Ornithine transcarbamylase deficiency (OTC)',
+            'Citrullinemia',
+            'Argininosuccinic aciduria',
+            'Carbamoyl phosphate synthetase deficiency',
+            'Arginase deficiency',
+        ],
+    },
+    {
+        id: 'carbohydrate',
+        name: 'Carbohydrate Disorders',
+        diagnoses: [
+            'Glycogen storage disease Type I',
+            'Glycogen storage disease Type II',
+            'Glycogen storage disease Type III',
+            'Glycogen storage disease Type IV',
+            'Glycogen storage disease Type V',
+            'Galactosemia',
+            'Hereditary fructose intolerance',
+            'Congenital lactase deficiency',
+            'Pyruvate dehydrogenase deficiency',
+        ],
+    },
+    {
+        id: 'fatty_acid',
+        name: 'Fatty Acid Oxidation Defects',
+        diagnoses: [
+            'MCAD deficiency',
+            'VLCAD deficiency',
+            'LCHAD deficiency',
+            'Carnitine deficiency',
+            'CPT I deficiency',
+            'CPT II deficiency',
+            'Refsum disease',
+        ],
+    },
+    {
+        id: 'lysosomal',
+        name: 'Lysosomal Storage Disorders',
+        diagnoses: [
+            'Gaucher disease',
+            'Niemann-Pick disease Type A',
+            'Niemann-Pick disease Type B',
+            'Niemann-Pick disease Type C',
+            'Tay-Sachs disease',
+            'Sandhoff disease',
+            'Fabry disease',
+            'Pompe disease',
+            'Krabbe disease',
+            'Metachromatic leukodystrophy',
+            'Mucopolysaccharidosis Type I (MPS I)',
+            'Mucopolysaccharidosis Type II (MPS II)',
+            'Mucopolysaccharidosis Type III (MPS III)',
+            'Mucopolysaccharidosis Type IV (MPS IV)',
+            'Mucopolysaccharidosis Type VI (MPS VI)',
+            'Mucopolysaccharidosis Type VII (MPS VII)',
+        ],
+    },
+    {
+        id: 'peroxisomal',
+        name: 'Peroxisomal Disorders',
+        diagnoses: [
+            'Zellweger syndrome',
+            'X-linked adrenoleukodystrophy',
+            'D-bifunctional protein deficiency',
+            'Rhizomelic chondrodysplasia punctata',
+        ],
+    },
+    {
+        id: 'mitochondrial',
+        name: 'Mitochondrial Disorders',
+        diagnoses: [
+            'MELAS',
+            'MERRF',
+            'Leigh syndrome',
+            'Kearns-Sayre syndrome',
+            'Pearson syndrome',
+            'Mitochondrial DNA depletion syndrome',
+        ],
+    },
+    {
+        id: 'glycosylation',
+        name: 'Glycosylation Disorders',
+        diagnoses: [
+            'CDG Type Ia',
+            'CDG Type Ib',
+            'CDG Type II',
+        ],
+    },
+    {
+        id: 'leukodystrophies',
+        name: 'Leukodystrophies',
+        diagnoses: [
+            'Canavan disease',
+            'Alexander disease',
+            'Pelizaeus-Merzbacher disease',
+            'Adrenoleukodystrophy',
+            'Vanishing white matter disease',
+        ],
+    },
+    {
+        id: 'neuromuscular',
+        name: 'Neuromuscular Disorders',
+        diagnoses: [
+            'Spinal muscular atrophy (SMA) Type 1',
+            'Spinal muscular atrophy (SMA) Type 2',
+            'Spinal muscular atrophy (SMA) Type 3',
+            'Muscular dystrophy',
+        ],
+    },
+    {
+        id: 'chromosomal',
+        name: 'Chromosomal Disorders',
+        diagnoses: [
+            'Down syndrome (Trisomy 21)',
+            'Edwards syndrome (Trisomy 18)',
+            'Patau syndrome (Trisomy 13)',
+            'Turner syndrome',
+            'Klinefelter syndrome',
+            'Williams syndrome',
+            'Prader-Willi syndrome',
+            'Angelman syndrome',
+            'DiGeorge syndrome (22q11)',
+            'Smith-Lemli-Opitz syndrome',
+            'Cornelia de Lange syndrome',
+        ],
+    },
+    {
+        id: 'skeletal',
+        name: 'Skeletal Dysplasias',
+        diagnoses: [
+            'Achondroplasia',
+            'Osteogenesis imperfecta',
+            'Ehlers-Danlos syndrome',
+            'Marfan syndrome',
+            'Thanatophoric dysplasia',
+        ],
+    },
+    {
+        id: 'infectious',
+        name: 'Infectious Diseases',
+        diagnoses: [
+            'Neonatal sepsis',
+            'Pneumonia',
+            'Bronchiolitis',
+            'Tuberculosis',
+            'Meningitis',
+            'Encephalitis',
+            'Gastroenteritis',
+            'Urinary tract infection',
+            'Otitis media',
+            'Tonsillitis',
+            'COVID-19',
+            'Measles',
+            'Mumps',
+            'Rubella',
+            'Varicella',
+            'Dengue',
+        ],
+    },
+    {
+        id: 'respiratory',
+        name: 'Respiratory Disorders',
+        diagnoses: [
+            'Asthma',
+            'Reactive airway disease',
+            'Cystic fibrosis',
+            'Bronchopulmonary dysplasia',
+            'Upper respiratory tract infection',
+            'Obstructive sleep apnea',
+        ],
+    },
+    {
+        id: 'cardiovascular',
+        name: 'Cardiovascular Disorders',
+        diagnoses: [
+            'Congenital heart disease',
+            'Ventricular septal defect (VSD)',
+            'Atrial septal defect (ASD)',
+            'Tetralogy of Fallot',
+            'Patent ductus arteriosus (PDA)',
+            'Cardiomyopathy',
+            'Arrhythmias',
+            'Rheumatic heart disease',
+        ],
+    },
+    {
+        id: 'neurological',
+        name: 'Neurological Disorders',
+        diagnoses: [
+            'Epilepsy',
+            'Febrile seizures',
+            'Cerebral palsy',
+            'Hydrocephalus',
+            'Neural tube defects',
+            'Migraine',
+            'Tension headache',
+            'ADHD',
+            'Autism spectrum disorder',
+            'Intellectual disability',
+        ],
+    },
+    {
+        id: 'gastrointestinal',
+        name: 'Gastrointestinal Disorders',
+        diagnoses: [
+            'GERD',
+            'Failure to thrive',
+            'Celiac disease',
+            'Inflammatory bowel disease',
+            'Hepatitis A',
+            'Hepatitis B',
+            'Hepatitis C',
+            'Biliary atresia',
+            'Intussusception',
+            'Hirschsprung disease',
+        ],
+    },
+    {
+        id: 'renal',
+        name: 'Renal/Urological Disorders',
+        diagnoses: [
+            'Nephrotic syndrome',
+            'Nephritic syndrome',
+            'Congenital kidney anomalies',
+            'Vesicoureteral reflux',
+            'Acute kidney injury',
+            'Chronic kidney disease',
+            'Enuresis',
+        ],
+    },
+    {
+        id: 'dermatological',
+        name: 'Dermatological Disorders',
+        diagnoses: [
+            'Atopic dermatitis',
+            'Seborrheic dermatitis',
+            'Psoriasis',
+            'Impetigo',
+            'Scabies',
+            'Viral exanthems',
+            'Hemangiomas',
+        ],
+    },
+    {
+        id: 'musculoskeletal',
+        name: 'Musculoskeletal Disorders',
+        diagnoses: [
+            'Juvenile idiopathic arthritis',
+            'Septic arthritis',
+            'Osteomyelitis',
+            'Developmental dysplasia of the hip',
+            'Scoliosis',
+        ],
+    },
+    {
+        id: 'hematology',
+        name: 'Hematology/Oncology',
+        diagnoses: [
+            'Iron deficiency anemia',
+            'Thalassemia major',
+            'Thalassemia minor',
+            'Sickle cell disease',
+            'Hemophilia A',
+            'Hemophilia B',
+            'Acute lymphoblastic leukemia',
+            'Acute myeloid leukemia',
+            'Lymphoma',
+            'Neuroblastoma',
+            'Wilms tumor',
+        ],
+    },
+    {
+        id: 'endocrine',
+        name: 'Endocrine Disorders',
+        diagnoses: [
+            'Diabetes mellitus type 1',
+            'Congenital hypothyroidism',
+            'Hyperthyroidism',
+            'Growth hormone deficiency',
+            'Precocious puberty',
+            'Delayed puberty',
+            'Congenital adrenal hyperplasia',
+        ],
+    },
+    {
+        id: 'neonatal',
+        name: 'Neonatal Disorders',
+        diagnoses: [
+            'Prematurity',
+            'Neonatal jaundice',
+            'Hypoxic-ischemic encephalopathy',
+            'Respiratory distress syndrome',
+            'Meconium aspiration syndrome',
+            'Neonatal hypoglycemia',
+            'Transient tachypnea of newborn',
+        ],
+    },
+];
+
+// Get all diagnoses as flat array
+export const getAllDiagnoses = () => {
+    return diagnosisCategories.flatMap(category =>
+        category.diagnoses.map(diagnosis => ({
+            category: category.name,
+            categoryId: category.id,
+            name: diagnosis,
+        }))
+    );
+};
+
+// Search diagnoses
+export const searchDiagnoses = (query) => {
+    const allDiagnoses = getAllDiagnoses();
+    const lowerQuery = query.toLowerCase();
+    return allDiagnoses.filter(diagnosis =>
+        diagnosis.name.toLowerCase().includes(lowerQuery)
+    );
+};

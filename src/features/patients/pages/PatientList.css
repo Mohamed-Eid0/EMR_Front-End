@@ -1,0 +1,45 @@
+.patient-list-page { display: flex; flex-direction: column; }
+
+.patient-code {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semibold);
+  padding: 0.1875rem 0.5rem;
+  background: var(--brand-50);
+  color: var(--brand-700);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--brand-100);
+  letter-spacing: 0.02em;
+  unicode-bidi: isolate;
+  direction: ltr;
+}
+
+.patient-cell-name {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  min-width: 0;
+}
+.patient-cell-name-text {
+  font-weight: var(--fw-semibold);
+  color: var(--text-primary);
+}
+.patient-cell-name-meta {
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+  display: inline-flex;
+  gap: 0.5rem;
+}
+
+.patient-row-actions { display: inline-flex; gap: 0.25rem; }
+.patient-row-action {
+  width: 30px;
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-tertiary);
+  border-radius: var(--radius-md);
+}
+.patient-row-action:hover { background: var(--bg-tertiary); color: var(--text-primary); }

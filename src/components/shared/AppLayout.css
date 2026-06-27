@@ -1,0 +1,54 @@
+.app-container {
+  display: flex;
+  min-height: 100vh;
+  background: var(--bg-canvas);
+  position: relative;
+}
+.app-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.app-page {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1.75rem 1.75rem 2.5rem;
+}
+.app-page-inner {
+  max-width: var(--content-max);
+  margin-inline: auto;
+  width: 100%;
+}
+
+/* Drawer overlay shown when mobile sidebar is open */
+.app-drawer-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: var(--bg-overlay);
+  backdrop-filter: blur(2px);
+  z-index: calc(var(--z-overlay) - 1);
+  animation: fadeIn var(--dur-base) var(--ease-out);
+}
+
+@media (max-width: 900px) {
+  .app-page { padding: 1rem 0.875rem 2rem; }
+}
+
+@media (max-width: 768px) {
+  /* Sidebar becomes off-canvas */
+  .app-container .sidebar {
+    position: fixed;
+    inset-block: 0;
+    inset-inline-start: 0;
+    transform: translateX(-110%);
+    transition: transform var(--dur-base) var(--ease-out);
+    z-index: var(--z-overlay);
+    box-shadow: var(--shadow-xl);
+  }
+  [dir="rtl"] .app-container .sidebar { transform: translateX(110%); }
+  .app-container.is-drawer-open .sidebar { transform: translateX(0); }
+  .app-drawer-overlay { display: block; }
+  .app-page { padding: 0.875rem 0.75rem 1.75rem; }
+}

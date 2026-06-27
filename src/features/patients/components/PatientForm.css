@@ -1,0 +1,53 @@
+.patient-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+.patient-form-section {
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-xl);
+  padding: 1.25rem 1.5rem;
+  box-shadow: var(--shadow-xs);
+}
+.patient-form-section-header {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  color: var(--text-brand);
+  margin-block-end: 1rem;
+  padding-block-end: 0.625rem;
+  border-block-end: 1px solid var(--border-color);
+}
+.patient-form-section-header h3 {
+  font-size: var(--fs-md);
+  font-weight: var(--fw-semibold);
+  color: var(--text-primary);
+  margin: 0;
+}
+.patient-form-section-header .icon {
+  color: var(--brand-600);
+  background: var(--brand-50);
+  border-radius: var(--radius-md);
+  padding: 4px;
+  width: 28px;
+  height: 28px;
+}
+.patient-form-error {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--danger-tint);
+  color: var(--danger-fg);
+  border: 1px solid rgba(239, 68, 68, 0.25);
+  border-radius: var(--radius-md);
+  padding: 0.625rem 0.875rem;
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+}
+.patient-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  padding-block: 0.5rem;
+}

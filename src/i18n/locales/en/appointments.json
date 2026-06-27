@@ -1,0 +1,18 @@
+{
+  "title": "Appointments",
+  "today": "Today's appointments",
+  "list_subtitle": "All scheduled visits",
+  "date": "Date",
+  "time": "Time",
+  "patient": "Patient",
+  "status": "Status",
+  "type": "Type",
+  "open": "Open",
+  "open_visit": "Open visit",
+  "filter_date": "Date",
+  "filter_date_range": "Date range",
+  "filter_status": "Status",
+  "filter_type": "Type",
+  "empty_title": "No appointments",
+  "empty_subtitle": "Try expanding the date filter or pick another date."
+}

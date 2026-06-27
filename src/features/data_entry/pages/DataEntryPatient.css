@@ -1,0 +1,180 @@
+.de-patient-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+.de-patient-loading {
+  padding-block: var(--space-6);
+}
+
+.de-patient-hero {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-5);
+  background: linear-gradient(135deg, var(--brand-700), var(--brand-900));
+  color: var(--text-inverse);
+  border-radius: var(--radius-2xl);
+  box-shadow: var(--shadow-lg);
+}
+
+.de-patient-hero > .btn.btn-ghost {
+  color: rgba(255, 255, 255, 0.85);
+  width: 100%;
+  justify-content: flex-start;
+}
+.de-patient-hero > .btn.btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--text-inverse);
+}
+
+.de-patient-hero-body {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex: 1;
+  min-width: 200px;
+}
+
+.de-patient-hero-avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.25);
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-bold);
+  color: var(--text-inverse);
+  flex-shrink: 0;
+}
+
+.de-patient-hero-name {
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-bold);
+  margin-block-end: 0.375rem;
+}
+
+.de-patient-hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: var(--fs-sm);
+  color: rgba(255, 255, 255, 0.85);
+}
+.de-patient-hero-meta .patient-code {
+  background: rgba(255, 255, 255, 0.2);
+  color: var(--text-inverse);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+.de-patient-hero-meta > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.de-patient-hero-actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.de-patient-dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: var(--space-3);
+}
+
+.de-field-cell { margin: 0; }
+.de-field-cell.is-full { grid-column: 1 / -1; }
+.de-field-cell dt {
+  font-size: var(--fs-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  font-weight: var(--fw-semibold);
+  margin-block-end: 0.25rem;
+}
+.de-field-cell dd {
+  font-size: var(--fs-sm);
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.de-patient-phones {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-block-start: var(--space-3);
+  padding-block-start: var(--space-3);
+  border-block-start: 1px solid var(--border-color);
+}
+.de-patient-phones li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem;
+  background: var(--bg-secondary);
+  border-radius: var(--radius-md);
+}
+.de-patient-phone-label {
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+}
+.phone-primary-pill {
+  margin-inline-start: auto;
+  font-size: 0.6875rem;
+  font-weight: var(--fw-semibold);
+  padding-block: 0.125rem;
+  padding-inline: 0.5rem;
+  background: var(--brand-100);
+  color: var(--brand-800);
+  border-radius: var(--radius-full);
+}
+
+.de-fu-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--space-2);
+}
+.de-fu-card {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+}
+.de-fu-date {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-weight: var(--fw-semibold);
+  color: var(--brand-700);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fs-sm);
+}
+.de-fu-counts {
+  display: flex;
+  gap: 0.5rem;
+  margin-inline-start: auto;
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+}
+.de-fu-counts span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+@media (max-width: 720px) {
+  .de-patient-hero-actions { width: 100%; }
+  .de-patient-hero-actions .btn { flex: 1; }
+}

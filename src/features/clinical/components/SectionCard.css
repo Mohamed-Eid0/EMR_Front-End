@@ -1,0 +1,76 @@
+.sec-card {
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-xs);
+  overflow: hidden;
+  transition: box-shadow var(--dur-base) var(--ease-out);
+}
+.sec-card:hover { box-shadow: var(--shadow-sm); }
+
+.sec-card-brand {
+  border-color: var(--brand-200);
+  background: linear-gradient(180deg, var(--brand-50) 0%, var(--bg-primary) 80px);
+}
+.sec-card-warning {
+  border-color: var(--warning);
+  background: linear-gradient(180deg, var(--warning-tint) 0%, var(--bg-primary) 80px);
+}
+
+.sec-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-5);
+  border-block-end: 1px solid var(--border-color);
+}
+
+.sec-card-head-left {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.sec-card-icon {
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, var(--brand-500), var(--brand-700));
+  color: var(--text-inverse);
+  box-shadow: var(--shadow-brand);
+  flex-shrink: 0;
+}
+
+.sec-card-warning .sec-card-icon {
+  background: linear-gradient(135deg, var(--warning), #d97706);
+  box-shadow: 0 6px 16px -4px rgba(245, 158, 11, 0.35);
+}
+
+.sec-card-title {
+  font-size: var(--fs-md);
+  font-weight: var(--fw-semibold);
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.sec-card-subtitle {
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+  margin: 0.125rem 0 0;
+}
+
+.sec-card-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-shrink: 0;
+}
+
+.sec-card-body {
+  padding: var(--space-5);
+}

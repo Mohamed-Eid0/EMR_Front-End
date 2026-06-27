@@ -1,0 +1,53 @@
+.branch-switcher {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding-block: 0.375rem;
+  padding-inline-start: 0.625rem;
+  padding-inline-end: 1.875rem;
+  transition: border-color var(--dur-fast) var(--ease-out),
+              box-shadow var(--dur-fast) var(--ease-out);
+}
+.branch-switcher:hover {
+  border-color: var(--border-dark);
+}
+.branch-switcher:focus-within {
+  border-color: var(--brand-500);
+  box-shadow: var(--shadow-focus);
+}
+.branch-switcher-icon {
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+.branch-switcher select {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  color: var(--text-primary);
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  min-width: 110px;
+}
+.branch-switcher select:focus {
+  outline: none;
+  box-shadow: none;
+}
+.branch-switcher-caret {
+  position: absolute;
+  inset-inline-end: 0.5rem;
+  inset-block-start: 50%;
+  transform: translateY(-50%);
+  color: var(--text-tertiary);
+  pointer-events: none;
+}
+
+@media (max-width: 480px) {
+  .branch-switcher select { min-width: 70px; max-width: 100px; }
+}

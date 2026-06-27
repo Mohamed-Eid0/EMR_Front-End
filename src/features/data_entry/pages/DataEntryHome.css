@@ -1,0 +1,103 @@
+.de-home {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.de-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.de-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin: 0;
+}
+.de-field > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-medium);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-secondary);
+}
+
+.de-name-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 0.5rem;
+}
+
+.de-form-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.de-existing {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  background: linear-gradient(135deg, var(--brand-50), var(--bg-primary));
+  border: 1px solid var(--brand-200);
+  border-radius: var(--radius-lg);
+  flex-wrap: wrap;
+}
+
+.de-existing-avatar {
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--brand-400), var(--brand-700));
+  color: var(--text-inverse);
+  font-weight: var(--fw-bold);
+  border-radius: var(--radius-full);
+  flex-shrink: 0;
+}
+
+.de-existing-body { flex: 1; min-width: 0; }
+
+.de-existing-name {
+  font-size: var(--fs-md);
+  font-weight: var(--fw-semibold);
+  color: var(--text-primary);
+  margin-block-end: 0.375rem;
+}
+
+.de-existing-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+}
+.de-existing-meta > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.de-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+.de-empty p {
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+  margin: 0;
+}
+
+@media (max-width: 600px) {
+  .de-existing { flex-direction: column; align-items: stretch; }
+  .de-existing .btn { width: 100%; }
+}

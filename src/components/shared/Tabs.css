@@ -1,0 +1,108 @@
+.tabs {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.tabs-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-xl);
+  padding: 0.375rem;
+  box-shadow: var(--shadow-xs);
+  position: sticky;
+  inset-block-start: var(--header-h);
+  z-index: var(--z-sticky);
+}
+
+.tabs-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding-block: 0.5rem;
+  padding-inline: 0.875rem;
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  color: var(--text-secondary);
+  border-radius: var(--radius-lg);
+  transition: color var(--dur-fast) var(--ease-out),
+              background var(--dur-base) var(--ease-out),
+              transform var(--dur-base) var(--ease-out);
+  position: relative;
+  white-space: nowrap;
+}
+
+.tabs-trigger:hover:not(.is-active) {
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+}
+
+.tabs-trigger.is-active {
+  background: linear-gradient(180deg, var(--brand-600), var(--brand-700));
+  color: var(--text-inverse);
+  box-shadow: var(--shadow-brand);
+}
+
+.tabs-trigger.is-active .icon {
+  color: currentColor;
+}
+
+.tabs-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding-inline: 0.375rem;
+  border-radius: var(--radius-full);
+  font-size: 0.6875rem;
+  font-weight: var(--fw-semibold);
+  background: var(--brand-100);
+  color: var(--brand-700);
+}
+
+.tabs-trigger.is-active .tabs-badge {
+  background: rgba(255, 255, 255, 0.25);
+  color: var(--text-inverse);
+}
+
+/* Underline variant (compact contexts) */
+.tabs-underline .tabs-list {
+  background: transparent;
+  box-shadow: none;
+  border: none;
+  border-block-end: 1px solid var(--border-color);
+  border-radius: 0;
+  padding: 0;
+  gap: 0;
+  position: static;
+}
+.tabs-underline .tabs-trigger {
+  border-radius: 0;
+  border-block-end: 2px solid transparent;
+  padding-block: 0.75rem;
+}
+.tabs-underline .tabs-trigger.is-active {
+  background: transparent;
+  color: var(--brand-700);
+  box-shadow: none;
+  border-block-end-color: var(--brand-600);
+}
+
+.tabs-panel {
+  min-height: 200px;
+}
+
+@media (max-width: 768px) {
+  .tabs-list {
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    position: static;
+  }
+  .tabs-trigger {
+    flex-shrink: 0;
+  }
+}

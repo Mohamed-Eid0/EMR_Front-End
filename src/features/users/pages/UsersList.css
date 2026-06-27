@@ -1,0 +1,85 @@
+.users-list-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.users-cell-name {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.users-cell-avatar {
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--brand-400), var(--brand-700));
+  color: var(--text-inverse);
+  border-radius: var(--radius-full);
+  font-weight: var(--fw-bold);
+  font-size: var(--fs-sm);
+  flex-shrink: 0;
+}
+
+.users-cell-name-text {
+  font-weight: var(--fw-semibold);
+  color: var(--text-primary);
+}
+
+.users-cell-username {
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+}
+
+.users-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding-block: 0.1875rem;
+  padding-inline: 0.5rem;
+  border-radius: var(--radius-full);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semibold);
+}
+.users-status-pill.is-active {
+  background: var(--success-tint);
+  color: var(--success-fg);
+}
+.users-status-pill.is-inactive {
+  background: var(--bg-tertiary);
+  color: var(--text-muted);
+}
+.users-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.users-row-actions {
+  display: flex;
+  gap: 0.125rem;
+  justify-content: flex-end;
+}
+.users-row-actions button {
+  width: 30px;
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-md);
+  color: var(--text-tertiary);
+  transition: var(--transition);
+}
+.users-row-actions button:hover {
+  background: var(--brand-100);
+  color: var(--brand-700);
+}
+.users-row-actions button.is-danger:hover {
+  background: var(--danger-tint);
+  color: var(--danger);
+}

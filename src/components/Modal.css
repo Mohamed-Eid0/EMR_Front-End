@@ -1,0 +1,88 @@
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--bg-overlay);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: var(--z-modal);
+  padding: 1rem;
+  animation: fadeIn var(--dur-base) var(--ease-out);
+}
+.modal-content {
+  background: var(--bg-primary);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-xl);
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  animation: slideUp var(--dur-slow) var(--ease-spring);
+  width: 100%;
+}
+.modal-sm { max-width: 380px; }
+.modal-md { max-width: 560px; }
+.modal-lg { max-width: 880px; }
+.modal-xl { max-width: 1120px; }
+.modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.25rem 1.5rem;
+  border-block-end: 1px solid var(--border-color);
+}
+.modal-header-text { flex: 1; min-width: 0; }
+.modal-title {
+  margin: 0;
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-semibold);
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+}
+.modal-subtitle {
+  margin: 0.25rem 0 0;
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+}
+.modal-close {
+  width: 32px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-tertiary);
+  background: transparent;
+  border-radius: var(--radius-md);
+  flex-shrink: 0;
+}
+.modal-close:hover {
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+}
+.modal-body {
+  padding: 1.5rem;
+  overflow-y: auto;
+  flex: 1;
+}
+.modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  padding: 1rem 1.5rem;
+  border-block-start: 1px solid var(--border-color);
+  background: var(--bg-secondary);
+}
+
+@media (max-width: 640px) {
+  .modal-overlay { padding: 0; align-items: flex-end; }
+  .modal-content {
+    max-height: 96vh;
+    max-width: none !important;
+    border-radius: var(--radius-2xl) var(--radius-2xl) 0 0;
+    width: 100%;
+  }
+  .modal-header, .modal-body, .modal-footer { padding-inline: 1rem; }
+}

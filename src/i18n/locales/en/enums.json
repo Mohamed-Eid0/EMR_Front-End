@@ -1,0 +1,54 @@
+{
+  "role": {
+    "admin": "Admin",
+    "doctor": "Doctor",
+    "receptionist": "Receptionist",
+    "assistant": "Assistant",
+    "data_entry": "Data entry"
+  },
+  "gender": {
+    "male": "Male",
+    "female": "Female"
+  },
+  "patient_type": {
+    "new": "New",
+    "old": "Old"
+  },
+  "referral_source": {
+    "facebook": "Facebook",
+    "friend": "Friend",
+    "another_doctor": "Another doctor",
+    "other": "Other"
+  },
+  "reservation_type": {
+    "new_case": "New case",
+    "follow_up": "Follow-up"
+  },
+  "reservation_status": {
+    "pending": "Pending",
+    "confirmed": "Confirmed",
+    "cancelled": "Cancelled",
+    "no_show": "No-show"
+  },
+  "appointment_status": {
+    "scheduled": "Scheduled",
+    "in_progress": "In progress",
+    "completed": "Completed",
+    "cancelled": "Cancelled"
+  },
+  "appointment_type": {
+    "new_case": "New case",
+    "follow_up": "Follow-up",
+    "walk_in": "Walk-in"
+  },
+  "phone_label": {
+    "mobile": "Mobile",
+    "home": "Home",
+    "relative": "Relative",
+    "work": "Work"
+  },
+  "follow_up_status": {
+    "open": "Open",
+    "completed": "Completed"
+  }
+}
