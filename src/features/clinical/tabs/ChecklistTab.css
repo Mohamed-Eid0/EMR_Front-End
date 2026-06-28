@@ -45,11 +45,61 @@
   border-color: var(--border-dark);
   color: var(--text-secondary);
 }
+.chip-item.chip-pending-remove {
+  background: var(--danger-tint);
+  border-color: var(--danger);
+  color: var(--danger-fg);
+  text-decoration: line-through;
+  text-decoration-color: rgba(153, 27, 27, 0.5);
+}
+.chip-item.chip-pending-remove button { color: var(--danger-fg); }
+.chip-item.chip-pending-remove button:hover {
+  background: rgba(239, 68, 68, 0.12);
+}
 
 .checklist-submit-row {
   display: flex;
   justify-content: flex-end;
+  align-items: center;
   margin-block-start: var(--space-3);
+}
+
+.checklist-save-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-block-start: var(--space-3);
+  padding-block-start: var(--space-3);
+  border-block-start: 1px dashed var(--border-color);
+  flex-wrap: wrap;
+}
+.checklist-save-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+.checklist-dirty-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semibold);
+  color: var(--warning-fg);
+  background: var(--warning-tint);
+  padding-block: 0.3125rem;
+  padding-inline: 0.625rem;
+  border-radius: var(--radius-full);
+}
+.checklist-hint-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: var(--fs-xs);
+  color: var(--info-fg);
+  background: var(--info-tint);
+  padding-block: 0.375rem;
+  padding-inline: 0.625rem;
+  border-radius: var(--radius-md);
 }
 
 .lock-banner {

@@ -5,7 +5,9 @@ import Button from '../../../components/Button';
 import Icon from '../../../components/shared/Icon';
 import StatusBadge from '../../../components/shared/StatusBadge';
 import PatientForm from '../components/PatientForm';
+import PatientHistoryTabs from '../components/PatientHistoryTabs';
 import { usePatient, useUpdatePatient } from '../hooks';
+import { useAuth } from '../../auth/useAuth';
 import { useToast } from '../../../context/useToast';
 import { formatDate, formatAge } from '../../../utils/formatters';
 import './PatientDetails.css';
@@ -15,10 +17,21 @@ export default function PatientDetails() {
   const { t, i18n } = useTranslation(['patients', 'common', 'enums', 'reservations']);
   const navigate = useNavigate();
   const { showToast } = useToast();
+  const { isReceptionist, isDoctor, isAdmin, isAssistant } = useAuth();
   const { data: patient, isLoading, isError } = usePatient(id);
   const update = useUpdatePatient(id);
   const [editing, setEditing] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
+
+  /* Clinical history is visible to anyone who can see clinical data
+     (doctor, admin, assistant). Receptionists stay demographics-only. */
+  const showClinical = isDoctor || isAdmin || isAssistant;
+
+  const backPath = isDoctor || isAdmin ? '/doctor/patients'
+    : isAssistant ? '/assistant/patients'
+    : '/reception/patients';
+
+  const reservationPath = `/reception/reservations/new?patient=${id}`;
 
   if (isLoading) {
     return (
@@ -85,7 +98,7 @@ export default function PatientDetails() {
             variant="ghost"
             size="sm"
             startIcon={<Icon name="ArrowLeft" size="sm" className="icon-directional" />}
-            onClick={() => navigate('/reception/patients')}
+            onClick={() => navigate(backPath)}
           >
             {t('patients:back_to_list')}
           </Button>
@@ -116,17 +129,20 @@ export default function PatientDetails() {
               {t('patients:edit')}
             </Button>
           )}
-          <Button
-            variant="primary"
-            startIcon={<Icon name="CalendarPlus" size="sm" />}
-            onClick={() => navigate(`/reception/reservations/new?patient=${patient.id}`)}
-          >
-            {t('patients:new_reservation')}
-          </Button>
+          {(isReceptionist || isAdmin) && (
+            <Button
+              variant="primary"
+              startIcon={<Icon name="CalendarPlus" size="sm" />}
+              onClick={() => navigate(reservationPath)}
+            >
+              {t('patients:new_reservation')}
+            </Button>
+          )}
         </div>
       </header>
 
       {!editing ? (
+        <>
         <div className="patient-details-grid">
           <section className="card">
             <div className="card-header"><div className="card-title">{t('patients:demographic_info')}</div></div>
@@ -185,6 +201,8 @@ export default function PatientDetails() {
             </div>
           </section>
         </div>
+        {showClinical && <PatientHistoryTabs patient={patient} />}
+        </>
       ) : (
         <PatientForm
           defaultValues={formDefaults}

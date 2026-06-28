@@ -98,5 +98,10 @@
   "confirm_remove_attachment": "هل تريد حذف هذا الملف؟",
 
   "add_custom_placeholder": "أضف تشخيصًا مخصصًا…",
-  "selected_count": "{{count}} مُحدَّد"
+  "selected_count": "{{count}} مُحدَّد",
+  "save_diagnoses_changes": "حفظ التغييرات",
+  "diagnoses_save_hint": "لن تُحفظ التشخيصات إلا بعد الضغط على «حفظ التغييرات».",
+  "unsaved_diagnoses_changes": "{{add}} للإضافة · {{remove}} للإزالة — غير محفوظة",
+  "undo_remove": "الإبقاء على التشخيص",
+  "locked_label": "مقفول"
 }

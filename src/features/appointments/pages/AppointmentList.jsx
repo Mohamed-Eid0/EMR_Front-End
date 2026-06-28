@@ -13,7 +13,10 @@ import './AppointmentList.css';
 
 const PAGE_SIZE = 20;
 
-const todayISO = () => new Date().toISOString().slice(0, 10);
+const todayISO = () => {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+};
 
 /* Two modes:
    - "today" (default): hits /appointments/?appointment_date=<today>

@@ -139,10 +139,25 @@
 .th-item-meta {
   font-size: var(--fs-xs);
   color: inherit;
-  opacity: 0.75;
+  opacity: 0.85;
   margin-inline-start: auto;
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.625rem;
 }
 .th-item-meta span { display: inline-flex; align-items: center; gap: 0.25rem; }
+
+.th-empty-items {
+  text-align: center;
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+  background: var(--bg-secondary);
+  padding-block: 0.625rem;
+  padding-inline: var(--space-3);
+  border-radius: var(--radius-md);
+  margin: 0;
+}
 
 .th-item-tag {
   margin-inline-start: auto;

@@ -44,40 +44,58 @@ export default function DiagnosesTab({ followUp, canEdit, role }) {
   const [selected, setSelected] = useState([]);
   const [customs, setCustoms] = useState([]);
   const [noteText, setNoteText] = useState('');
+  // Existing diagnoses staged for removal — committed only on Save Changes.
+  const [pendingRemoveIds, setPendingRemoveIds] = useState([]);
+  const [saving, setSaving] = useState(false);
 
-  const onSubmit = async () => {
-    const items = [
-      ...selected
-        .filter((c) => !existingCodes.includes(c))
-        .map((code) => ({ diagnosis: code })),
-      ...customs.map((text) => ({ custom_text: text })),
-    ];
-    if (!items.length) {
+  const togglePendingRemove = (id) => {
+    setPendingRemoveIds((prev) =>
+      prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id],
+    );
+  };
+
+  const hasPendingChanges =
+    selected.length > 0 || customs.length > 0 || pendingRemoveIds.length > 0;
+
+  const onSaveChanges = async () => {
+    if (!hasPendingChanges) {
       showToast(t('clinical:nothing_to_add'), 'info');
       return;
     }
+    setSaving(true);
     try {
-      await add.mutateAsync({ followUpId: followUp.id, items });
+      // 1. Add new selections + customs.
+      const itemsToAdd = [
+        ...selected
+          .filter((c) => !existingCodes.includes(c))
+          .map((code) => ({ diagnosis: code })),
+        ...customs.map((text) => ({ custom_text: text })),
+      ];
+      if (itemsToAdd.length) {
+        await add.mutateAsync({ followUpId: followUp.id, items: itemsToAdd });
+      }
+      // 2. Remove staged rows (sequentially so any 403 surfaces a single message).
+      for (const id of pendingRemoveIds) {
+        await remove.mutateAsync({ followUpId: followUp.id, id });
+      }
       setSelected([]);
       setCustoms([]);
+      setPendingRemoveIds([]);
       showToast(t('common:saved'), 'success');
     } catch (e) {
       const msg = e?.code === 'diagnosis_locked'
         ? t('clinical:diagnosis_locked_msg')
         : (e?.message || t('common:error'));
       showToast(msg, 'error');
+    } finally {
+      setSaving(false);
     }
   };
 
-  const onRemove = async (row) => {
-    try {
-      await remove.mutateAsync({ followUpId: followUp.id, id: row.id });
-    } catch (e) {
-      const msg = e?.code === 'diagnosis_locked'
-        ? t('clinical:diagnosis_locked_msg')
-        : (e?.message || t('common:error'));
-      showToast(msg, 'error');
-    }
+  const onDiscardChanges = () => {
+    setSelected([]);
+    setCustoms([]);
+    setPendingRemoveIds([]);
   };
 
   const onAddNote = async () => {
@@ -137,31 +155,64 @@ export default function DiagnosesTab({ followUp, canEdit, role }) {
           <p className="text-muted text-sm">{t('clinical:none_recorded')}</p>
         ) : (
           <ul className="chips-row">
-            {currentRows.map((row) => (
-              <li key={row.id} className={`chip-item ${lockedForRole ? 'chip-locked' : 'chip-removable'}`}>
-                <span>
-                  {row.custom_text ? (
-                    <>
-                      <Icon name="Sparkles" size="xs" /> {row.custom_text}
-                    </>
-                  ) : (
-                    lang === 'ar'
-                      ? (row.diagnosis?.name_ar || row.diagnosis?.name_en || row.diagnosis?.code)
-                      : (row.diagnosis?.name_en || row.diagnosis?.name_ar || row.diagnosis?.code)
+            {currentRows.map((row) => {
+              const pending = pendingRemoveIds.includes(row.id);
+              const canTouch = canEdit && !lockedForRole;
+              return (
+                <li
+                  key={row.id}
+                  className={`chip-item ${lockedForRole ? 'chip-locked' : 'chip-removable'} ${pending ? 'chip-pending-remove' : ''}`}
+                >
+                  <span>
+                    {row.custom_text ? (
+                      <>
+                        <Icon name="Sparkles" size="xs" /> {row.custom_text}
+                      </>
+                    ) : (
+                      lang === 'ar'
+                        ? (row.diagnosis?.name_ar || row.diagnosis?.name_en || row.diagnosis?.code)
+                        : (row.diagnosis?.name_en || row.diagnosis?.name_ar || row.diagnosis?.code)
+                    )}
+                  </span>
+                  {canTouch && (
+                    <button
+                      type="button"
+                      onClick={() => togglePendingRemove(row.id)}
+                      aria-label={pending ? t('common:undo', { defaultValue: 'Undo' }) : t('common:remove')}
+                      title={pending ? t('clinical:undo_remove') : t('common:remove')}
+                    >
+                      <Icon name={pending ? 'Undo2' : 'X'} size="xs" />
+                    </button>
                   )}
-                </span>
-                {canEdit && !lockedForRole && (
-                  <button
-                    type="button"
-                    onClick={() => onRemove(row)}
-                    aria-label={t('common:remove')}
-                  >
-                    <Icon name="X" size="xs" />
-                  </button>
-                )}
-              </li>
-            ))}
+                </li>
+              );
+            })}
           </ul>
+        )}
+        {canEdit && !lockedForRole && hasPendingChanges && (
+          <div className="checklist-save-row">
+            <span className="checklist-dirty-pill">
+              <Icon name="AlertCircle" size="xs" />
+              {t('clinical:unsaved_diagnoses_changes', {
+                add: selected.length + customs.length,
+                remove: pendingRemoveIds.length,
+              })}
+            </span>
+            <div className="checklist-save-actions">
+              <Button type="button" variant="ghost" size="sm" onClick={onDiscardChanges}>
+                {t('common:cancel')}
+              </Button>
+              <Button
+                variant="primary"
+                size="sm"
+                loading={saving || add.isPending || remove.isPending}
+                startIcon={<Icon name="Save" size="sm" />}
+                onClick={onSaveChanges}
+              >
+                {t('clinical:save_diagnoses_changes')}
+              </Button>
+            </div>
+          </div>
         )}
       </SectionCard>
 
@@ -182,15 +233,10 @@ export default function DiagnosesTab({ followUp, canEdit, role }) {
             onRemoveCustom={(text) => setCustoms((c) => c.filter((x) => x !== text))}
           />
           <div className="checklist-submit-row">
-            <Button
-              variant="primary"
-              loading={add.isPending}
-              startIcon={<Icon name="Plus" size="sm" />}
-              onClick={onSubmit}
-              disabled={selected.length === 0 && customs.length === 0}
-            >
-              {t('clinical:add_selected', { count: selected.length + customs.length })}
-            </Button>
+            <span className="checklist-hint-inline">
+              <Icon name="Info" size="xs" />
+              {t('clinical:diagnoses_save_hint')}
+            </span>
           </div>
         </SectionCard>
       )}

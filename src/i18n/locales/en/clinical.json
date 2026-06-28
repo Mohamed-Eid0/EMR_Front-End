@@ -98,5 +98,10 @@
   "confirm_remove_attachment": "Remove this file?",
 
   "add_custom_placeholder": "Add a custom diagnosis…",
-  "selected_count": "{{count}} selected"
+  "selected_count": "{{count}} selected",
+  "save_diagnoses_changes": "Save changes",
+  "diagnoses_save_hint": "Selections appear in this visit only after you press Save changes.",
+  "unsaved_diagnoses_changes": "{{add}} to add · {{remove}} to remove — not yet saved",
+  "undo_remove": "Keep this diagnosis",
+  "locked_label": "Locked"
 }
