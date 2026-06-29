@@ -14,6 +14,7 @@ import { usePatientTimeline, usePatientFollowUps } from '../../clinical/hooks';
 import { followUpsApi } from '../../../api/clinical.api';
 import { useAuth } from '../../auth/useAuth';
 import { formatDate } from '../../../utils/formatters';
+import AttachmentActions from '../../../components/shared/AttachmentActions';
 import './PatientHistoryTabs.css';
 
 /* PatientHistoryTabs — read-only clinical history across all visits.
@@ -490,13 +491,18 @@ function AttachmentsPanel({ patientId }) {
               <Icon name={f.is_image || f.mime_type?.startsWith('image/') ? 'Image' : 'FileText'} size="xl" />
             </div>
             <div className="ph-file-body">
-              <div className="ph-file-name" title={f.file_name || f.name}>
-                {f.file_name || f.name || f.original_filename || '—'}
+              <div className="ph-file-name" title={f.original_filename || f.file_name || f.name}>
+                {f.original_filename || f.file_name || f.name || '—'}
               </div>
               {f.description && <div className="ph-file-desc">{f.description}</div>}
               <div className="ph-file-meta">
                 <span><Icon name="CalendarDays" size="xs" /> {formatDate(f._date, lang)}</span>
-                {f.size_bytes != null && <span>{formatSize(f.size_bytes)}</span>}
+                {(f.file_size ?? f.size_bytes) != null && (
+                  <span>{formatSize(f.file_size ?? f.size_bytes)}</span>
+                )}
+              </div>
+              <div className="ph-file-actions">
+                <AttachmentActions followUpId={f._fuId} attachment={f} />
               </div>
             </div>
           </li>

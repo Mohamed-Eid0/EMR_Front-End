@@ -75,6 +75,7 @@ export default function PatientRegistration() {
         showCancel
         onCancel={() => navigate(-1)}
         errorMessage={errorMessage}
+        enableDuplicateCheck
       />
 
       {(isReceptionist && userBranch?.code) && (

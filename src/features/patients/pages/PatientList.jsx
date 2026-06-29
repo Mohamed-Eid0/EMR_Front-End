@@ -62,6 +62,7 @@ export default function PatientList() {
     if (filters.search) p.search = filters.search;
     if (filters.gender) p.gender = filters.gender;
     if (filters.referral_source) p.referral_source = filters.referral_source;
+    if (filters.governorate?.length) p.governorate = filters.governorate.join(',');
     if (!isReceptionist && filters.patient_type) p.patient_type = filters.patient_type;
     if (showDoctorFilters) {
       if (filters.age?.min != null) p.age_min = filters.age.min;
@@ -80,6 +81,11 @@ export default function PatientList() {
   const optionLabel = (o) =>
     i18n.language === 'ar' ? (o.label_ar || o.label_en || o.value) : (o.label_en || o.label_ar || o.value);
 
+  const governorateOptions = [
+    ...((meta?.governorates || []).map((o) => ({ value: o.value, label: optionLabel(o) }))),
+    { value: 'foreign', label: t('patients:foreign_label') },
+  ];
+
   const filterDescriptors = [
     { name: 'search', type: 'search', placeholder: t('patients:search_placeholder') },
     {
@@ -91,6 +97,11 @@ export default function PatientList() {
       name: 'referral_source', type: 'select', label: t('patients:filter_referral'),
       options: (meta?.referral_sources || []).map((o) => ({ value: o.value, label: optionLabel(o) })),
       allLabel: t('common:all'),
+    },
+    {
+      name: 'governorate', type: 'multiselect', label: t('patients:filter_governorate'),
+      placeholder: t('patients:filter_governorate_placeholder'),
+      options: governorateOptions,
     },
     ...(!isReceptionist
       ? [{

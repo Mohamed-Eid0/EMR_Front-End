@@ -309,6 +309,12 @@
 }
 .ph-file-meta span { display: inline-flex; align-items: center; gap: 0.25rem; }
 
+.ph-file-actions {
+  margin-block-start: var(--space-2);
+  padding-block-start: var(--space-2);
+  border-block-start: 1px dashed var(--border-color);
+}
+
 .ph-lock-pill {
   display: inline-flex;
   align-items: center;

@@ -50,5 +50,34 @@
   "follow_up_status": {
     "open": "Open",
     "completed": "Completed"
+  },
+  "governorate": {
+    "cairo": "Cairo",
+    "alexandria": "Alexandria",
+    "giza": "Giza",
+    "qalyubia": "Qalyubia",
+    "sharqia": "Sharqia",
+    "dakahlia": "Dakahlia",
+    "beheira": "Beheira",
+    "kafr_el_sheikh": "Kafr El Sheikh",
+    "gharbia": "Gharbia",
+    "monufia": "Monufia",
+    "damietta": "Damietta",
+    "port_said": "Port Said",
+    "ismailia": "Ismailia",
+    "suez": "Suez",
+    "north_sinai": "North Sinai",
+    "south_sinai": "South Sinai",
+    "beni_suef": "Beni Suef",
+    "fayoum": "Fayoum",
+    "minya": "Minya",
+    "asyut": "Asyut",
+    "sohag": "Sohag",
+    "qena": "Qena",
+    "luxor": "Luxor",
+    "aswan": "Aswan",
+    "red_sea": "Red Sea",
+    "new_valley": "New Valley",
+    "matrouh": "Matrouh"
   }
 }

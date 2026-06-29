@@ -78,6 +78,13 @@ export const attachmentsApi = {
   },
   remove: (followUpId, id) =>
     apiClient.delete(`/follow-ups/${followUpId}/attachments/${id}/`).then((r) => r.data),
+  /* Fetches the binary as a Blob through the authenticated axios client so we
+     keep the JWT/X-Active-Branch headers. The browser's anchor-href download
+     and window.open() routes can't carry those headers, so we go via Blob. */
+  fetchBlob: (followUpId, id) =>
+    apiClient
+      .get(`/follow-ups/${followUpId}/attachments/${id}/download/`, { responseType: 'blob' })
+      .then((r) => r.data),
 };
 
 export const patientTimelineApi = {

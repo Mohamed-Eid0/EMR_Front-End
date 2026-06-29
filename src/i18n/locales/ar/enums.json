@@ -50,5 +50,34 @@
   "follow_up_status": {
     "open": "مفتوحة",
     "completed": "مكتملة"
+  },
+  "governorate": {
+    "cairo": "القاهرة",
+    "alexandria": "الإسكندرية",
+    "giza": "الجيزة",
+    "qalyubia": "القليوبية",
+    "sharqia": "الشرقية",
+    "dakahlia": "الدقهلية",
+    "beheira": "البحيرة",
+    "kafr_el_sheikh": "كفر الشيخ",
+    "gharbia": "الغربية",
+    "monufia": "المنوفية",
+    "damietta": "دمياط",
+    "port_said": "بورسعيد",
+    "ismailia": "الإسماعيلية",
+    "suez": "السويس",
+    "north_sinai": "شمال سيناء",
+    "south_sinai": "جنوب سيناء",
+    "beni_suef": "بني سويف",
+    "fayoum": "الفيوم",
+    "minya": "المنيا",
+    "asyut": "أسيوط",
+    "sohag": "سوهاج",
+    "qena": "قنا",
+    "luxor": "الأقصر",
+    "aswan": "أسوان",
+    "red_sea": "البحر الأحمر",
+    "new_valley": "الوادي الجديد",
+    "matrouh": "مطروح"
   }
 }

@@ -103,5 +103,8 @@
   "diagnoses_save_hint": "Selections appear in this visit only after you press Save changes.",
   "unsaved_diagnoses_changes": "{{add}} to add · {{remove}} to remove — not yet saved",
   "undo_remove": "Keep this diagnosis",
-  "locked_label": "Locked"
+  "locked_label": "Locked",
+  "view_file": "View",
+  "download_file": "Download",
+  "open_in_new_tab": "Open in new tab"
 }

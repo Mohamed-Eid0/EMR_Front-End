@@ -65,5 +65,19 @@
   "branch_required": "A branch is required. Pick one from the branch switcher first.",
   "back_to_list": "Back to patients",
   "duplicate_name": "A patient with this full name already exists in this branch.",
-  "duplicate_name_with_code": "A patient with this full name already exists in this branch (code {{code}})."
+  "duplicate_name_with_code": "A patient with this full name already exists in this branch (code {{code}}).",
+  "governorate": "Governorate",
+  "governorate_required": "Pick a governorate or mark the patient as foreign.",
+  "governorate_search_placeholder": "Search governorate…",
+  "is_foreign": "Foreign patient",
+  "is_foreign_hint": "The patient lives outside Egypt — no governorate is required.",
+  "region": "Region",
+  "filter_governorate": "Governorate",
+  "filter_governorate_placeholder": "Any region",
+  "foreign_label": "Foreign",
+  "duplicate_check_searching": "Checking for existing patients…",
+  "duplicate_check_found": "We found patient(s) with a similar name in this branch.",
+  "duplicate_check_open": "Open patient",
+  "duplicate_check_continue": "It's a new patient — continue",
+  "duplicate_check_cleared": "No similar patient — you can keep filling the form."
 }

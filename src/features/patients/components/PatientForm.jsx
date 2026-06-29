@@ -1,4 +1,4 @@
-import { FormProvider, useForm } from 'react-hook-form';
+import { Controller, FormProvider, useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useTranslation } from 'react-i18next';
 import { useQuery } from '@tanstack/react-query';
@@ -6,6 +6,8 @@ import Button from '../../../components/Button';
 import Icon from '../../../components/shared/Icon';
 import FiveSectionNameInput from '../../../components/shared/FiveSectionNameInput';
 import PhoneListInput from '../../../components/shared/PhoneListInput';
+import GovernorateSelect from '../../../components/shared/GovernorateSelect';
+import DuplicatePatientCheck from './DuplicatePatientCheck';
 import { metaApi } from '../../../api/meta.api';
 import { patientSchema } from '../schemas';
 import './PatientForm.css';
@@ -19,8 +21,9 @@ export default function PatientForm({
   showCancel = false,
   onCancel,
   errorMessage,
+  enableDuplicateCheck = false,
 }) {
-  const { t, i18n } = useTranslation(['patients', 'common', 'enums']);
+  const { t, i18n } = useTranslation(['patients', 'common', 'enums', 'validation']);
 
   const form = useForm({
     resolver: zodResolver(patientSchema),
@@ -32,6 +35,8 @@ export default function PatientForm({
       address: '',
       father_occupation: '',
       mother_occupation: '',
+      governorate: '',
+      is_foreign: false,
       phones: [{ number: '', label: 'mobile', is_primary: true }],
       ...defaultValues,
     },
@@ -72,19 +77,30 @@ export default function PatientForm({
             <h3>{t('patients:section_identity')}</h3>
           </header>
           <FiveSectionNameInput name="name" />
+          {enableDuplicateCheck && <DuplicatePatientCheck />}
           <div className="form-section">
             <div className="form-field">
-              <label htmlFor="date_of_birth">{t('patients:date_of_birth')}</label>
+              <label htmlFor="date_of_birth">
+                {t('patients:date_of_birth')} <span className="gov-req">*</span>
+              </label>
               <input id="date_of_birth" type="date" {...form.register('date_of_birth')} />
+              {form.formState.errors.date_of_birth && (
+                <span className="form-error">{t('validation:required')}</span>
+              )}
             </div>
             <div className="form-field">
-              <label htmlFor="gender">{t('patients:gender')}</label>
+              <label htmlFor="gender">
+                {t('patients:gender')} <span className="gov-req">*</span>
+              </label>
               <select id="gender" {...form.register('gender')}>
                 <option value="">—</option>
                 {(meta?.genders || []).map((o) => (
                   <option key={o.value} value={o.value}>{optionLabel(o)}</option>
                 ))}
               </select>
+              {form.formState.errors.gender && (
+                <span className="form-error">{t('validation:required')}</span>
+              )}
             </div>
             <div className="form-field">
               <label htmlFor="referral_source">{t('patients:referral_source')}</label>
@@ -95,6 +111,26 @@ export default function PatientForm({
                 ))}
               </select>
             </div>
+            <Controller
+              name="governorate"
+              control={form.control}
+              render={({ field }) => (
+                <GovernorateSelect
+                  value={{
+                    governorate: field.value || '',
+                    is_foreign: form.watch('is_foreign'),
+                  }}
+                  onChange={({ governorate, is_foreign }) => {
+                    field.onChange(governorate);
+                    form.setValue('is_foreign', is_foreign, { shouldValidate: true });
+                  }}
+                  invalid={!!form.formState.errors.governorate}
+                />
+              )}
+            />
+            {form.formState.errors.governorate && (
+              <span className="form-error">{t('patients:governorate_required')}</span>
+            )}
           </div>
         </section>
 

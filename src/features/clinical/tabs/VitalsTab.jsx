@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react';
+import { useEffect, useState, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useForm } from 'react-hook-form';
 import Icon from '../../../components/shared/Icon';
@@ -22,17 +22,31 @@ export default function VitalsTab({ followUp, canEdit }) {
 
   const { data: history } = usePatientTimeline(followUp?.patient?.id, 'vitals');
 
+  // Pull patient's DOB and (if no manual age yet) compute the age at the
+  // encounter date so the assistant doesn't have to retype it.
+  const dob = followUp?.patient?.date_of_birth || followUp?.patient?.dob;
+  const encounterDate = followUp?.encounter_date;
+  const computedAge = useMemo(() => computeAge(dob, encounterDate), [dob, encounterDate]);
+
   const defaults = useMemo(() => ({
-    age_years: current?.age_years ?? '',
-    age_months: current?.age_months ?? '',
+    age_years: current?.age_years ?? computedAge?.years ?? '',
+    age_months: current?.age_months ?? computedAge?.months ?? '',
     weight_kg: current?.weight_kg ?? '',
     height_cm: current?.height_cm ?? '',
     head_circumference_cm: current?.head_circumference_cm ?? '',
     temperature_c: current?.temperature_c ?? '',
     notes: current?.notes ?? '',
-  }), [current]);
+  }), [current, computedAge]);
 
   const { register, handleSubmit, reset } = useForm({ defaultValues: defaults });
+
+  // Reset the form whenever defaults shift (e.g. when patient DOB loads after
+  // the first render or the user opens a different follow-up). Without this,
+  // the auto-filled age would never reach the inputs.
+  useEffect(() => {
+    reset(defaults);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [defaults.age_years, defaults.age_months, current?.id]);
 
   const onSubmit = async (values) => {
     const payload = {};
@@ -183,6 +197,20 @@ export default function VitalsTab({ followUp, canEdit }) {
       </SectionCard>
     </div>
   );
+}
+
+function computeAge(dob, atDate) {
+  if (!dob) return null;
+  const d = new Date(dob);
+  if (Number.isNaN(d.getTime())) return null;
+  const ref = atDate ? new Date(atDate) : new Date();
+  if (Number.isNaN(ref.getTime())) return null;
+  let years = ref.getFullYear() - d.getFullYear();
+  let months = ref.getMonth() - d.getMonth();
+  if (ref.getDate() < d.getDate()) months -= 1;
+  if (months < 0) { years -= 1; months += 12; }
+  if (years < 0) return null;
+  return { years, months };
 }
 
 function Field({ label, suffix, children }) {

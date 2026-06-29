@@ -85,6 +85,8 @@ export default function PatientDetails() {
     address: patient.address || '',
     father_occupation: patient.father_occupation || '',
     mother_occupation: patient.mother_occupation || '',
+    governorate: patient.governorate || '',
+    is_foreign: !!patient.is_foreign,
     phones: phones.length
       ? phones.map((p) => ({ number: p.number, label: p.label, is_primary: !!p.is_primary }))
       : [{ number: '', label: 'mobile', is_primary: true }],
@@ -162,6 +164,16 @@ export default function PatientDetails() {
                     ? (i18n.language === 'ar' ? patient.branch.name_ar : patient.branch.name_en) || patient.branch.code
                     : '—'
                 } />
+              <Field
+                label={t('patients:region')}
+                value={
+                  patient.is_foreign
+                    ? t('patients:foreign_label')
+                    : patient.governorate
+                      ? t(`enums:governorate.${patient.governorate}`, { defaultValue: patient.governorate })
+                      : '—'
+                }
+              />
               <Field label={t('patients:address')} value={patient.address || '—'} fullWidth />
               <Field label={t('patients:father_occupation')} value={patient.father_occupation || '—'} />
               <Field label={t('patients:mother_occupation')} value={patient.mother_occupation || '—'} />

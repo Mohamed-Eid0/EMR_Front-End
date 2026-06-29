@@ -65,5 +65,19 @@
   "branch_required": "يجب اختيار فرع. اختر الفرع من شريط الأعلى أولًا.",
   "back_to_list": "العودة لقائمة المرضى",
   "duplicate_name": "يوجد مريض بنفس الاسم الكامل في هذا الفرع.",
-  "duplicate_name_with_code": "يوجد مريض بنفس الاسم الكامل في هذا الفرع (الكود {{code}})."
+  "duplicate_name_with_code": "يوجد مريض بنفس الاسم الكامل في هذا الفرع (الكود {{code}}).",
+  "governorate": "المحافظة",
+  "governorate_required": "اختر محافظة أو حدّد أن المريض من خارج مصر.",
+  "governorate_search_placeholder": "ابحث عن المحافظة…",
+  "is_foreign": "مريض من خارج مصر",
+  "is_foreign_hint": "المريض يقيم خارج مصر — لا حاجة لاختيار محافظة.",
+  "region": "المنطقة",
+  "filter_governorate": "المحافظة",
+  "filter_governorate_placeholder": "أي منطقة",
+  "foreign_label": "خارج مصر",
+  "duplicate_check_searching": "جاري البحث عن مرضى مماثلين…",
+  "duplicate_check_found": "يوجد مرضى بأسماء مشابهة في هذا الفرع.",
+  "duplicate_check_open": "فتح بيانات المريض",
+  "duplicate_check_continue": "هو مريض جديد — متابعة",
+  "duplicate_check_cleared": "لا يوجد مريض مشابه — يمكنك إكمال الإدخال."
 }

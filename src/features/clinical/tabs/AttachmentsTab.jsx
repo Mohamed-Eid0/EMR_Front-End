@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next';
 import Icon from '../../../components/shared/Icon';
 import SectionCard from '../components/SectionCard';
 import AttachmentUploader from '../../../components/shared/AttachmentUploader';
+import AttachmentActions from '../../../components/shared/AttachmentActions';
 import { useAttachments, useUploadAttachment, useDeleteAttachment } from '../hooks';
 import { useToast } from '../../../context/useToast';
 import { formatDate } from '../../../utils/formatters';
@@ -78,15 +79,22 @@ export default function AttachmentsTab({ followUp, canEdit }) {
                   />
                 </div>
                 <div className="att-tile-body">
-                  <div className="att-tile-name" title={row.file_name || row.name}>
-                    {row.file_name || row.name || row.file?.split('/').pop()}
+                  <div className="att-tile-name" title={row.original_filename || row.file_name || row.name}>
+                    {row.original_filename || row.file_name || row.name || row.file?.split('/').pop()}
                   </div>
                   {row.description && (
                     <div className="att-tile-desc">{row.description}</div>
                   )}
                   <div className="att-tile-meta">
-                    {row.size_bytes != null && <span>{formatSize(row.size_bytes)}</span>}
-                    {row.created_at && <span>{formatDate(row.created_at, lang)}</span>}
+                    {(row.file_size ?? row.size_bytes) != null && (
+                      <span>{formatSize(row.file_size ?? row.size_bytes)}</span>
+                    )}
+                    {(row.uploaded_at || row.created_at) && (
+                      <span>{formatDate(row.uploaded_at || row.created_at, lang)}</span>
+                    )}
+                  </div>
+                  <div className="att-tile-actions-row">
+                    <AttachmentActions followUpId={followUp.id} attachment={row} />
                   </div>
                 </div>
                 {canEdit && (

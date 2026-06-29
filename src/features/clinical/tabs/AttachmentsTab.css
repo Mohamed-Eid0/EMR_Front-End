@@ -69,6 +69,12 @@
   font-variant-numeric: tabular-nums;
 }
 
+.att-tile-actions-row {
+  margin-block-start: var(--space-2);
+  padding-block-start: var(--space-2);
+  border-block-start: 1px dashed var(--border-color);
+}
+
 .att-tile-remove {
   position: absolute;
   inset-block-start: 0.5rem;

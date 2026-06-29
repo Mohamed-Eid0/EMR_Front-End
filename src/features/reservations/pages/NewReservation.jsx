@@ -86,7 +86,8 @@ function FollowUpFlow({ initialPatientId, onBack }) {
   const prefill = usePatient(initialPatientId);
   const lang = i18n.language;
   const [patient, setPatient] = useState(prefill.data || null);
-  const [date, setDate] = useState('');
+  const today = new Date().toISOString().slice(0, 10);
+  const [date, setDate] = useState(today);
   const [time, setTime] = useState('');
   const [notes, setNotes] = useState('');
   const [err, setErr] = useState('');
@@ -118,8 +119,6 @@ function FollowUpFlow({ initialPatientId, onBack }) {
       setErr(e?.message || t('common:error'));
     }
   };
-
-  const today = new Date().toISOString().slice(0, 10);
 
   return (
     <div className="reservation-create-page">
@@ -229,12 +228,11 @@ function NewCaseFlow({ onBack }) {
   const [step, setStep] = useState(1);
   const [matches, setMatches] = useState(null);
   const [identity, setIdentity] = useState(null);
-  const [date, setDate] = useState('');
+  const today = new Date().toISOString().slice(0, 10);
+  const [date, setDate] = useState(today);
   const [time, setTime] = useState('');
   const [notes, setNotes] = useState('');
   const [err, setErr] = useState('');
-
-  const today = new Date().toISOString().slice(0, 10);
 
   /* Step 1 form: name (5 sections) + optional first phone */
   const nameForm = useForm({
@@ -405,6 +403,7 @@ function NewCaseFlow({ onBack }) {
             submitLabel={t('common:next')}
             showCancel
             onCancel={() => setStep(2)}
+            enableDuplicateCheck
           />
         </>
       )}
