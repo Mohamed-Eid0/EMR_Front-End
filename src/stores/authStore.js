@@ -1,43 +1,27 @@
 import { create } from 'zustand';
 
-/* Auth state lives in Zustand so the Axios interceptors can read tokens
-   without a React Hook. The access token is in-memory only; the refresh
-   token is persisted to localStorage (httpOnly cookie is preferred — see
-   doc 03 §1.1 — but for SPA dev parity we fall back to localStorage). */
+/* Auth state.
 
-const REFRESH_KEY = 'emr_refresh_token';
+   Tokens are NOT here and never touch JavaScript. The backend issues them as
+   httpOnly cookies (`emr_access` / `emr_refresh`), so the browser attaches them
+   automatically and an XSS cannot read them. This store holds only the user
+   identity we get back from /auth/login/ and /auth/me/.
 
-const readPersistedRefresh = () => {
-  try {
-    return localStorage.getItem(REFRESH_KEY) || null;
-  } catch {
-    return null;
-  }
-};
+   `isAuthenticated` therefore derives from `user !== null`, not from a token —
+   there is nothing readable to check. On reload the app asks the server. */
 
-export const useAuthStore = create((set, get) => ({
-  accessToken: null,
-  refreshToken: readPersistedRefresh(),
+export const useAuthStore = create((set) => ({
   user: null,
   isLoading: true,
   mustChangePassword: false,
-
-  setTokens: ({ access, refresh }) => {
-    if (refresh) {
-      try { localStorage.setItem(REFRESH_KEY, refresh); } catch { /* ignore */ }
-    }
-    set({ accessToken: access ?? get().accessToken, refreshToken: refresh ?? get().refreshToken });
-  },
 
   setUser: (user) => set({ user }),
   setMustChangePassword: (v) => set({ mustChangePassword: !!v }),
   setLoading: (v) => set({ isLoading: !!v }),
 
-  clear: () => {
-    try { localStorage.removeItem(REFRESH_KEY); } catch { /* ignore */ }
-    set({ accessToken: null, refreshToken: null, user: null, mustChangePassword: false });
-  },
+  clear: () => set({ user: null, mustChangePassword: false }),
 }));
 
-export const getAccessToken = () => useAuthStore.getState().accessToken;
-export const getRefreshToken = () => useAuthStore.getState().refreshToken;
+/* Module-scoped accessors for the Axios interceptors (no React Hook needed). */
+export const getCurrentUser = () => useAuthStore.getState().user;
+export const isLoggedIn = () => useAuthStore.getState().user !== null;

@@ -1,48 +1,106 @@
 import axios from 'axios';
 import i18n from '../i18n';
-import { getAccessToken, getRefreshToken, useAuthStore } from '../stores/authStore';
+import { isLoggedIn, useAuthStore } from '../stores/authStore';
 import { getActiveBranch } from '../stores/uiStore';
 
-const BASE_URL =
-  (import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000').replace(/\/+$/, '') +
-  '/api/v1';
+/* Auth transport: httpOnly cookies.
+
+   There is no token in JavaScript to attach — the browser sends `emr_access`
+   automatically because every instance below sets `withCredentials: true`.
+   What we DO have to send by hand is the CSRF token, since automatic cookie
+   attachment is exactly what makes CSRF possible. The backend sets a readable
+   `csrftoken` cookie; we echo it back in `X-CSRFToken` on every unsafe method.
+
+   VITE_API_BASE_URL empty (the production default) means "same origin" — the
+   SPA and API are served from one host behind nginx, so a relative base is
+   correct and no CORS is involved at all. */
+const RAW_BASE = import.meta.env.VITE_API_BASE_URL;
+const ORIGIN = (RAW_BASE === undefined ? 'http://localhost:8000' : RAW_BASE).replace(/\/+$/, '');
+const BASE_URL = `${ORIGIN}/api/v1`;
+
+const UNSAFE_METHODS = ['post', 'put', 'patch', 'delete'];
+
+export function getCookie(name) {
+  if (typeof document === 'undefined') return null;
+  // Parsed by splitting rather than by regex: a cookie name interpolated into
+  // a pattern would need escaping, and the split is easier to read anyway.
+  for (const part of document.cookie.split(';')) {
+    const eq = part.indexOf('=');
+    if (eq === -1) continue;
+    if (part.slice(0, eq).trim() === name) {
+      return decodeURIComponent(part.slice(eq + 1).trim());
+    }
+  }
+  return null;
+}
+
+const getCsrfToken = () => getCookie('csrftoken');
 
 export const apiClient = axios.create({
   baseURL: BASE_URL,
-  withCredentials: false,
+  withCredentials: true,
   headers: { 'Content-Type': 'application/json' },
 });
 
-apiClient.interceptors.request.use((config) => {
-  const token = getAccessToken();
-  if (token) {
-    config.headers.Authorization = `Bearer ${token}`;
+/* Separate instance for the refresh call. It must never pass through the
+   response interceptor below, or a failing refresh would recurse into itself. */
+const authClient = axios.create({
+  baseURL: BASE_URL,
+  withCredentials: true,
+  headers: { 'Content-Type': 'application/json' },
+});
+
+function attachCommonHeaders(config) {
+  if (UNSAFE_METHODS.includes((config.method || 'get').toLowerCase())) {
+    const csrf = getCsrfToken();
+    if (csrf) config.headers['X-CSRFToken'] = csrf;
   }
 
   const branch = getActiveBranch();
-  if (branch) {
-    config.headers['X-Active-Branch'] = branch;
-  }
+  if (branch) config.headers['X-Active-Branch'] = branch;
 
   config.headers['Accept-Language'] = i18n.language || 'ar';
   return config;
-});
+}
+
+apiClient.interceptors.request.use(attachCommonHeaders);
+authClient.interceptors.request.use(attachCommonHeaders);
+
+/* Primes the csrftoken cookie. Must be awaited before the first unsafe request
+   of a session (i.e. login) — on a cold visit no cookie exists yet. */
+export async function ensureCsrfToken() {
+  if (getCsrfToken()) return getCsrfToken();
+  try {
+    const res = await authClient.get('/auth/csrf/');
+    return res.data?.csrftoken || getCsrfToken();
+  } catch {
+    return null;
+  }
+}
 
 /* Single-flight refresh — protects against the 401 stampede when several
-   requests fire while the access token is dead. */
+   requests fire while the access token is dead. The refresh token itself is in
+   an httpOnly cookie scoped to /api/v1/auth/, so there is no body to send. */
 let refreshPromise = null;
 
 async function performRefresh() {
-  const refresh = getRefreshToken();
-  if (!refresh) throw new Error('no_refresh_token');
+  await ensureCsrfToken();
+  await authClient.post('/auth/refresh/');
+  // New cookies are already set by the response; nothing to store client-side.
+  return true;
+}
 
-  const res = await axios.post(`${BASE_URL}/auth/refresh/`, { refresh });
-  const access = res.data?.access;
-  const newRefresh = res.data?.refresh ?? null;
-  if (!access) throw new Error('no_access_in_refresh');
-
-  useAuthStore.getState().setTokens({ access, refresh: newRefresh });
-  return access;
+/* Hard redirect for a session that DIED mid-use (expired refresh, revoked
+   account). Deliberately skipped when no user was ever loaded: on a cold visit
+   the boot /auth/me/ legitimately 401s, and redirecting there would throw away
+   the SPA boot with a full page reload on every first visit. In that case
+   ProtectedRoute renders <Navigate to="/login"> client-side instead. */
+function redirectToLogin() {
+  if (typeof window === 'undefined') return;
+  if (!isLoggedIn()) return;
+  if (window.location.pathname.startsWith('/login')) return;
+  const next = encodeURIComponent(window.location.pathname + window.location.search);
+  window.location.href = `/login?next=${next}`;
 }
 
 apiClient.interceptors.response.use(
@@ -53,7 +111,10 @@ apiClient.interceptors.response.use(
 
     const url = original?.url || '';
     const isAuthFlow =
-      url.includes('/auth/login') || url.includes('/auth/refresh') || url.includes('/auth/logout');
+      url.includes('/auth/login') ||
+      url.includes('/auth/refresh') ||
+      url.includes('/auth/logout') ||
+      url.includes('/auth/csrf');
 
     if (status === 401 && original && !original._retry && !isAuthFlow) {
       original._retry = true;
@@ -63,21 +124,49 @@ apiClient.interceptors.response.use(
             refreshPromise = null;
           });
         }
-        const newAccess = await refreshPromise;
-        original.headers.Authorization = `Bearer ${newAccess}`;
+        await refreshPromise;
         return apiClient(original);
       } catch {
         useAuthStore.getState().clear();
-        if (typeof window !== 'undefined' && !window.location.pathname.startsWith('/login')) {
-          window.location.href = '/login';
-        }
+        redirectToLogin();
         return Promise.reject(normalizeError(error));
+      }
+    }
+
+    /* A 403 on an unsafe request usually means the CSRF cookie rotated or
+       expired underneath us (server restart, session rotation). Re-prime it and
+       retry once; a genuine permission denial fails again and falls through.
+
+       The message lives at data.error.message: this API runs a custom
+       EXCEPTION_HANDLER (apps/common/exceptions.py) that wraps every error in
+       an envelope, so DRF's flat `data.detail` is never present. Verified
+       against a live 403:
+         {"error": {"type": "permission_denied",
+                    "message": "CSRF Failed: CSRF token missing.", ...}} */
+    const errText = `${error?.response?.data?.error?.message || ''} ${
+      error?.response?.data?.detail || ''
+    }`.toLowerCase();
+
+    if (
+      status === 403 &&
+      original &&
+      !original._csrfRetry &&
+      UNSAFE_METHODS.includes((original.method || 'get').toLowerCase()) &&
+      errText.includes('csrf')
+    ) {
+      original._csrfRetry = true;
+      const token = await ensureCsrfToken();
+      if (token) {
+        original.headers['X-CSRFToken'] = token;
+        return apiClient(original);
       }
     }
 
     return Promise.reject(normalizeError(error));
   },
 );
+
+export { authClient };
 
 /* Normalize the backend error envelope into a stable ApiError shape:
    { type, message, code, fields, status }.
